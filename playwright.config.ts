@@ -15,7 +15,7 @@ export default defineConfig({
     command: "npm run dev -- --port 3000 --hostname 127.0.0.1",
     url: "http://127.0.0.1:3000",
     reuseExistingServer: !process.env.CI,
-    timeout: 60_000,
+    timeout: 180_000,
   },
   projects: [
     {

@@ -1,0 +1,195 @@
+Citations, Testing Exclusions, and Disclaims
+
+Citations
+
+Filers must submit a citation code for every rule, ban, standard, or regulation applicable to the
+
+product to which the filer is certifying.1
+
+•  Each citation code is a 3-14 character code.
+
+•  In most cases, the code is based on the Code of Federal Regulations (CFR) part number for the
+
+   particular citation, including the subsection, where applicable. (The code will include any special
+
+   characters.)
+
+           o  Example:
+
+                         The regulation for Full-Size Cribs is found in 16 CFR 1219.
+
+                          Therefore, the citation code is 1219.
+
+•  For products subject to the ASTM Toy Standard, every applicable section must be listed. The
+
+   citation code is the ASTM section number.
+
+           o  Example:
+
+                         The regulation for Small Objects is found in ASTM F963 section 4.6.
+
+                          Therefore, the citation code is 4.6.
+
+When using the Full Message Set:
+
+The filer must enter the citation code in PG60, beginning in position 8, and must repeat PG60 for each
+
+applicable citation.
+
+When using the Product Registry:
+
+With the user interface, the filer will select the citation code from a drop-down list. This list will contain
+
+the citation code and citation description.
+
+With the batch or API upload, the filer will enter the citation code in the appropriate field.
+
+1 Rules requiring a CPC can be found at: Rules Requiring Third-Party Testing and a Children's Product Certificate |
+
+CPSC.gov; rules requiring a GCC can be found at: Rules Requiring a General Certificate of Conformity (GCC) -
+
+General Use/Non-Children's Products | CPSC.gov; the ASTM F963 requirements can be found here: ASTM F963
+
+Requirements | CPSC.gov.
+Testing Exclusions
+
+Filers must submit a testing exclusion code for any testing exclusion applicable to the product to
+
+which the filer is claiming.2 Testing exclusion codes will only be used when a certificate is required for
+
+another rule, ban, standard, or regulation. If no certificate is required for the product, then a disclaim
+
+message may be submitted instead (see below).
+
+•  Similar to citation codes, a testing exclusion code is a 3-14 character code, based on the CFR part
+
+   number for the particular citation, including the subsection. (The code will include any special
+
+   characters.)
+
+   o  Example:
+
+                      The testing exclusion for wearing apparel (when the testing exclusion is applied
+
+                       to children’s wearing apparel) is found in 16 CFR 1610.1(d)(1) and 16 CFR
+
+                       1610.1(d)(2).
+
+                       Therefore, the testing exclusion codes are 1610.1(d)(1) and 1610.2(d)(2).
+
+2 “Testing exclusions” include exemptions, exclusions, or determinations defined in a rule, ban, standard, or
+
+regulation applicable to the product.
+Disclaims
+
+Filers may submit a Disclaim Message Set if no certificate is required. If submitting a Disclaim, filers
+
+must also submit an intended use code.
+
+•  Disclaim A: product is not regulated by this agency
+
+           o  To be used if the product is:
+
+                Captured by CPSC’s HTS codes AND is within CPSC’s jurisdiction, BUT no rule,
+
+                 ban, standard, or regulation requiring a certificate applies.
+
+                          •  Examples:
+
+                                   o    Hats, scarves, gloves.
+
+                                   o    Collectible toys intended for adults.
+
+                                   o    Sport helmets, besides bicycle helmets.
+
+                                   o    15(j) products, besides drawstrings (found in 16 CFR 1120).
+
+                Captured by CPSC’s HTS codes BUT is outside of CPSC’s jurisdiction.
+
+                          •  Examples:
+
+                                   o    Medical products similar to general-use products.
+
+                                   o    Non-consumer use industrial equipment.
+
+           o  Intended Use Codes:
+
+081.XXX       For Human Medical Use as Medical Device
+
+090.XXX       For Military Use as a Non-Food Product
+
+100.XXX       For Personal Use as a Non-Food Product
+
+130.XXX       For Consumer Use as a Non-Food Product (besides 130.001-005)
+
+155.XXX       For Commercial Assembly as a Non-Food Product
+
+940.XXX       For Compassionate/Emergency Use of a Non-Food Product
+
+970.XXX       For Export
+
+980.000       For Other Use (with Intended Use Description)
+
+*Other Intended Use Codes may be used.
+
+•  Disclaim B: data is not required per agency guidance
+
+           o  To be used if the product is captured by CPSC’s HTS Codes AND is within CPSC’s
+
+              jurisdiction AND a rule, ban, standard, or regulation applies, BUT CPSC is exercising
+
+              enforcement discretion that no certificate is required.
+
+                Only certain products meet these requirements.
+
+                          •  Examples:
+
+                                   o    Adult wearing apparel claiming exemption under 16 CFR
+
+                                        1610.1(d)(1) or 1610.1(d)(2).
+
+                                   o    Household refrigerators if the product displays an appropriate
+
+                                        safety certification mark indicating compliance.
+
+           o  Intended Use Codes:
+130.006       Consumer product intended for People aged 13 Years or Older
+
+*No other code can be used, because the above products are for consumers aged 13 years or older.
+
+How to claim a testing   exclusion?
+
+Does a CPSC rule, ban,   Is CPSC exercising  What should be                What Intended Use
+
+standard, or regulation  enforcement         submitted?                    Codes should be
+
+         apply?          discretion?                                       provided?
+
+                         No                  Certificate with testing      130.001-005
+
+         Yes                                 exclusion codes               (optional)
+
+                         Yes                 Disclaim B                    130.006
+
+                                                                           (required)
+
+                                                                           081.XXX
+
+                                                                           090.XXX
+
+                                                                           100.XXX
+
+                                                                           130.XXX
+
+         No              N/A                 Disclaim A                    (besides 130.001-005)
+
+                                                                           155.XXX
+
+                                                                           940.XXX
+
+                                                                           970.XXX
+
+                                                                           980.000
+
+                                                                           (required)
+

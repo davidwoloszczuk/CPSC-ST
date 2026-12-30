@@ -21,20 +21,23 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Gate 1 - Strict TypeScript
-        run: npm run typecheck
-
-      - name: Gate 2 - Biome lint & cross-layer boundaries
-        run: npm run lint
-
-      - name: Gate 3 - Vitest & fast-check proof gates
-        run: npm test
-
-      - name: Gate 4 - Static legal-firewall check
-        run: npm run gate4
-
       - name: Install Playwright Chromium
         run: npx playwright install --with-deps chromium
 
-      - name: Gate 5 - Playwright smoke test
-        run: npm run test:e2e
+      - name: Gate 1 - Lookup & schema proof
+        run: npm run gate1
+
+      - name: Gate 2 - Property-based CSV hygiene proof
+        run: npm run gate2
+
+      - name: Gate 3 - TIC PDF fixture proof
+        run: npm run gate3
+
+      - name: Gate 4 - Legal firewall proof
+        run: npm run gate4
+
+      - name: Gate 5 - CPSC API V4 contract proof
+        run: npm run gate5
+
+      - name: Gate 6 - Runtime & cleanliness proof
+        run: npm run gate6

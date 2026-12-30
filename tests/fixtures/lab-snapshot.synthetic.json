@@ -1,0 +1,28 @@
+{
+  "capturedOn": "2026-12-01",
+  "source": "SYNTHETIC test snapshot for Gate 3 fixtures. Not CPSC Lab Search data.",
+  "entries": [
+    {
+      "cpscLabId": "1099",
+      "name": "Synthetic Lab A (fixture A)",
+      "status": "ACCEPTED",
+      "acceptedCitationCodes": ["1303", "1307", "4.1", "4.6", "4.7", "4.9"],
+      "fccProhibitedEntity": false,
+      "nonReciprocalEconomy": false
+    },
+    {
+      "cpscLabId": "1142",
+      "name": "Synthetic Lab B (fixture B)",
+      "status": "ACCEPTED",
+      "fccProhibitedEntity": false,
+      "nonReciprocalEconomy": true
+    },
+    {
+      "cpscLabId": "1288",
+      "name": "Synthetic Lab C (fixture C)",
+      "status": "ACCEPTED",
+      "fccProhibitedEntity": true,
+      "nonReciprocalEconomy": false
+    }
+  ]
+}

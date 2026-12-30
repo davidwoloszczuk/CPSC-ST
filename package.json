@@ -17,23 +17,36 @@
     "format": "biome format --write .",
     "test": "vitest run",
     "test:watch": "vitest",
-    "gate4": "node scripts/gate4-legal-firewall.mjs",
+    "gate4": "node scripts/run-gate.mjs \"Gate 4 (legal firewall)\" \"node scripts/gate4-legal-firewall.mjs\" \"vitest run tools/gates src/domain/sign-off.test.ts\"",
     "test:e2e": "playwright test",
-    "check": "npm run typecheck && npm run lint && npm test && npm run gate4"
+    "check": "npm run gates",
+    "ground-truth": "tsx tools/ground-truth/extract.ts",
+    "ground-truth:check": "tsx tools/ground-truth/extract.ts --check",
+    "ground-truth:pdf": "tsx tools/ground-truth/pdf-extract.ts",
+    "gate1": "node scripts/run-gate.mjs \"Gate 1 (lookup & schema)\" \"npm run ground-truth:check\" \"vitest run tools/ground-truth\"",
+    "gate2": "node scripts/run-gate.mjs \"Gate 2 (CSV hygiene property proof)\" \"vitest run src/domain/csv-v3.property.test.ts src/domain/csv-v3.test.ts src/domain/text-hygiene.test.ts src/domain/certificate.test.ts\"",
+    "gate3": "node scripts/run-gate.mjs \"Gate 3 (TIC PDF fixtures & handoff)\" \"vitest run src/composition src/extraction src/domain/broker-handoff.test.ts src/domain/lab-accreditation.test.ts\"",
+    "gate5": "node scripts/run-gate.mjs \"Gate 5 (CPSC API V4 contract)\" \"vitest run src/integrations/cpsc tools/ground-truth/gate1-api.test.ts\"",
+    "gate6": "node scripts/run-gate.mjs \"Gate 6 (runtime & cleanliness)\" \"tsc --noEmit\" \"npm run lint\" \"vitest run\" \"playwright test\"",
+    "gates": "npm run gate1 && npm run gate2 && npm run gate3 && npm run gate4 && npm run gate5 && npm run gate6"
   },
   "dependencies": {
     "next": "14.2.35",
+    "pdf-lib": "^1.17.1",
     "react": "18.3.1",
     "react-dom": "18.3.1",
+    "unpdf": "^0.12.1",
     "zod": "3.23.8"
   },
   "devDependencies": {
     "@biomejs/biome": "1.9.4",
+    "@electric-sql/pglite": "^0.6.4",
     "@playwright/test": "1.48.2",
     "@types/node": "20.17.6",
     "@types/react": "18.3.12",
     "@types/react-dom": "18.3.1",
     "fast-check": "3.22.0",
+    "tsx": "^4.19.2",
     "typescript": "5.6.3",
     "vitest": "2.1.5"
   }

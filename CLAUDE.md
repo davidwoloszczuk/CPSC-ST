@@ -1,23 +1,24 @@
 # CLAUDE.md
 
-Rule-only contract for AI coding agents working in this repository.
+Rule-only contract. Static checks and tests are the source of truth; this file is the last resort.
 
-## Mandatory Checks (must pass before finishing)
-- `npm run typecheck` — strict TypeScript (`strict: true`, `noUncheckedIndexedAccess: true`)
-- `npm run lint` — Biome formatting/lint + `scripts/check-boundaries-and-rules.mjs`
-- `npm test` — Vitest unit tests + `fast-check` property-based proof gates
-- `npm run gate4` — static legal-firewall check (`scripts/gate4-legal-firewall.mjs`)
-- `npm run test:e2e` — Playwright smoke test against local Next.js dev server
+## Before finishing, run `npm run gates` (all must PASS)
+Gate 1 `npm run gate1` · Gate 2 `npm run gate2` · Gate 3 `npm run gate3` · Gate 4 `npm run gate4` · Gate 5 `npm run gate5` · Gate 6 `npm run gate6` (typecheck + lint + Playwright).
 
-## Architecture Rules (enforced by `scripts/check-boundaries-and-rules.mjs`)
-- No cross-layer imports between `src/domain`, `src/extraction`, `src/integrations/cpsc`, and `src/app`.
-- No `useEffect` in `src/app/` product code.
-- No non-CFR excuse comments (`TODO`, `FIXME`, `HACK`, `workaround`, `assume`, `eslint-disable`, `@ts-ignore`, `@ts-expect-error`, `biome-ignore`). Comments explaining a regulatory constraint must cite the governing authority (`CFR`, `U.S.C.`, `H350722`, `ASTM`, or `CPSC`).
+## Ground truth
+- Only `docs/cpsc-ground-truth/` is authoritative. Never type a citation code, exclusion code, CSV header, API field, length limit, enum, or error code from memory.
+- xlsx-derived data lives in `src/domain/ground-truth/generated/` (regenerate with `npm run ground-truth`; never hand-edit).
+- PDF-derived constants carry a verbatim quote that Gate 1 verifies against `docs/cpsc-ground-truth/extracted/`.
+- Rules from CPSC support tickets (not in the PDFs) live only in `src/domain/operator-verified-rules.ts`.
 
-## Legal & Scope Firewall (enforced by `scripts/gate4-legal-firewall.mjs`)
-- Importer-owned data-prep and 5-year recordkeeping workspace only (19 U.S.C. § 1641, CBP HQ Ruling H350722, 16 CFR Part 1110).
-- Do NOT implement: 8/10-digit HTSUS classification, CBP Form 5106, POA intermediation, ACE/ABI direct submission, broker per-entry fee splits, or `doCertify: true` defaults.
+## Layers (enforced by `scripts/check-boundaries-and-rules.mjs`)
+- `src/domain` pure logic · `src/extraction` PDF + LLM suggestions · `src/integrations/cpsc` CPSC API V4 only · `src/app` UI.
+- The four layers never import each other; `src/composition` wires them through each layer's `index.ts`.
+- `src/app` has no `useEffect`. Comments only when citing CFR / U.S.C. / H350722 / ASTM / CPSC.
 
-## Ground-Truth Sources
-- Primary CPSC specifications live in `docs/cpsc-ground-truth/`.
-- Layer ownership is mapped in `docs/feature-map.md`.
+## Legal firewall (enforced by `npm run gate4`)
+- No HTSUS classification, CBP Form 5106, POA handling, ACE/ABI submission, broker per-entry fees, or `doCertify` other than `false`.
+- Every export/push takes a `SignedOffCertificate` (importer approved every field).
+
+## When you fix a recurring bug
+Encode it as a lint rule, Zod constraint, or test in the same change.

@@ -1,0 +1,1560 @@
+{
+  "source": "2025-12-18_eFiling-Citation-and-Testing-Exception-Codes.xlsx",
+  "sha256": "08dcf0ed3fa96d2b42f69e5b32d60f4764c0b644990e601fc5c9adf0cbd29500",
+  "citationCodes": [
+    {
+      "code": "4.1",
+      "regulation": "ASTM F963: Material quality",
+      "cpc": true,
+      "gcc": false,
+      "notes": "Children's toys must comply and be certified to this, but third party testing not required",
+      "sourceRow": 2
+    },
+    {
+      "code": "4.3.5.1(2)",
+      "regulation": "ASTM F963: Paint and Similar Surface Coating Materials",
+      "cpc": true,
+      "gcc": false,
+      "notes": "",
+      "sourceRow": 3
+    },
+    {
+      "code": "4.3.5.2",
+      "regulation": "ASTM F963: Toy Substrate Materials",
+      "cpc": true,
+      "gcc": false,
+      "notes": "",
+      "sourceRow": 4
+    },
+    {
+      "code": "4.3.6",
+      "regulation": "ASTM F963: Cleanliness of Liquids, Pastes, Putties, Gels, and Powders",
+      "cpc": true,
+      "gcc": false,
+      "notes": "",
+      "sourceRow": 5
+    },
+    {
+      "code": "4.3.7",
+      "regulation": "ASTM F963: Stuffing Materials",
+      "cpc": true,
+      "gcc": false,
+      "notes": "",
+      "sourceRow": 6
+    },
+    {
+      "code": "4.5",
+      "regulation": "ASTM F963: Sound Producing Toys",
+      "cpc": true,
+      "gcc": false,
+      "notes": "",
+      "sourceRow": 7
+    },
+    {
+      "code": "4.6",
+      "regulation": "ASTM F963: Small Objects",
+      "cpc": true,
+      "gcc": false,
+      "notes": "",
+      "sourceRow": 8
+    },
+    {
+      "code": "4.7",
+      "regulation": "ASTM F963: Accessible Edges",
+      "cpc": true,
+      "gcc": false,
+      "notes": "",
+      "sourceRow": 9
+    },
+    {
+      "code": "4.8",
+      "regulation": "ASTM F963: Projections (except bath toy projections)",
+      "cpc": true,
+      "gcc": false,
+      "notes": "",
+      "sourceRow": 10
+    },
+    {
+      "code": "4.9",
+      "regulation": "ASTM F963: Accessible Points",
+      "cpc": true,
+      "gcc": false,
+      "notes": "",
+      "sourceRow": 11
+    },
+    {
+      "code": "4.10",
+      "regulation": "ASTM F963: Wires or Rods",
+      "cpc": true,
+      "gcc": false,
+      "notes": "",
+      "sourceRow": 12
+    },
+    {
+      "code": "4.11",
+      "regulation": "ASTM F963: Nails and Fasteners",
+      "cpc": true,
+      "gcc": false,
+      "notes": "",
+      "sourceRow": 13
+    },
+    {
+      "code": "4.12",
+      "regulation": "ASTM F963: Plastic Film",
+      "cpc": true,
+      "gcc": false,
+      "notes": "",
+      "sourceRow": 14
+    },
+    {
+      "code": "4.13",
+      "regulation": "ASTM F963: Folding Mechanisms and Hinges",
+      "cpc": true,
+      "gcc": false,
+      "notes": "",
+      "sourceRow": 15
+    },
+    {
+      "code": "4.14",
+      "regulation": "ASTM F963: Cords, Straps, and Elastics",
+      "cpc": true,
+      "gcc": false,
+      "notes": "",
+      "sourceRow": 16
+    },
+    {
+      "code": "4.15",
+      "regulation": "ASTM F963: Stability and Overload Requirements",
+      "cpc": true,
+      "gcc": false,
+      "notes": "",
+      "sourceRow": 17
+    },
+    {
+      "code": "4.16",
+      "regulation": "ASTM F963: Confined Spaces",
+      "cpc": true,
+      "gcc": false,
+      "notes": "",
+      "sourceRow": 18
+    },
+    {
+      "code": "4.17",
+      "regulation": "ASTM F963: Wheels, Tires, and Axles",
+      "cpc": true,
+      "gcc": false,
+      "notes": "",
+      "sourceRow": 19
+    },
+    {
+      "code": "4.18",
+      "regulation": "ASTM F963: Holes, Clearances, and Accessibility of Mechanisms",
+      "cpc": true,
+      "gcc": false,
+      "notes": "",
+      "sourceRow": 20
+    },
+    {
+      "code": "4.19",
+      "regulation": "ASTM F963: Simulated Protective Devices",
+      "cpc": true,
+      "gcc": false,
+      "notes": "",
+      "sourceRow": 21
+    },
+    {
+      "code": "4.20.1",
+      "regulation": "ASTM F963: Pacifiers with Rubber Nipples",
+      "cpc": true,
+      "gcc": false,
+      "notes": "",
+      "sourceRow": 22
+    },
+    {
+      "code": "4.20.2",
+      "regulation": "ASTM F963: Toy Pacifiers",
+      "cpc": true,
+      "gcc": false,
+      "notes": "",
+      "sourceRow": 23
+    },
+    {
+      "code": "4.21",
+      "regulation": "ASTM F963: Projectile Toys",
+      "cpc": true,
+      "gcc": false,
+      "notes": "",
+      "sourceRow": 24
+    },
+    {
+      "code": "4.22",
+      "regulation": "ASTM F963: Teethers and Teething Toys",
+      "cpc": true,
+      "gcc": false,
+      "notes": "",
+      "sourceRow": 25
+    },
+    {
+      "code": "4.23.1",
+      "regulation": "ASTM F963: Rattles",
+      "cpc": true,
+      "gcc": false,
+      "notes": "",
+      "sourceRow": 26
+    },
+    {
+      "code": "4.24",
+      "regulation": "ASTM F963: Squeeze Toys",
+      "cpc": true,
+      "gcc": false,
+      "notes": "",
+      "sourceRow": 27
+    },
+    {
+      "code": "4.25",
+      "regulation": "ASTM F963: Battery-Operated Toys",
+      "cpc": true,
+      "gcc": false,
+      "notes": "",
+      "sourceRow": 28
+    },
+    {
+      "code": "4.26",
+      "regulation": "ASTM F963: Toys Intended to Be Attached to a Crib or Playpen",
+      "cpc": true,
+      "gcc": false,
+      "notes": "",
+      "sourceRow": 29
+    },
+    {
+      "code": "4.27",
+      "regulation": "ASTM F963: Stuffed and Beanbag-Type Toys",
+      "cpc": true,
+      "gcc": false,
+      "notes": "",
+      "sourceRow": 30
+    },
+    {
+      "code": "4.30",
+      "regulation": "ASTM F963: Toy Gun Marking",
+      "cpc": true,
+      "gcc": false,
+      "notes": "Toy guns subject to ASTM F963 must be certified under both the toy standard and 16 CFR 1272",
+      "sourceRow": 31
+    },
+    {
+      "code": "4.32",
+      "regulation": "ASTM F963: Certain Toys with Nearly Spherical Ends",
+      "cpc": true,
+      "gcc": false,
+      "notes": "",
+      "sourceRow": 32
+    },
+    {
+      "code": "4.35",
+      "regulation": "ASTM F963: Pompoms",
+      "cpc": true,
+      "gcc": false,
+      "notes": "",
+      "sourceRow": 33
+    },
+    {
+      "code": "4.36",
+      "regulation": "ASTM F963: Hemispheric-Shaped Objects",
+      "cpc": true,
+      "gcc": false,
+      "notes": "",
+      "sourceRow": 34
+    },
+    {
+      "code": "4.37",
+      "regulation": "ASTM F963: Yo-Yo Elastic Tether Toys",
+      "cpc": true,
+      "gcc": false,
+      "notes": "",
+      "sourceRow": 35
+    },
+    {
+      "code": "4.38",
+      "regulation": "ASTM F963: Magnets",
+      "cpc": true,
+      "gcc": false,
+      "notes": "",
+      "sourceRow": 36
+    },
+    {
+      "code": "4.39",
+      "regulation": "ASTM F963: Jaw Entrapment in Handles and Steering Wheels",
+      "cpc": true,
+      "gcc": false,
+      "notes": "",
+      "sourceRow": 37
+    },
+    {
+      "code": "4.40",
+      "regulation": "ASTM F963: Expanding Materials",
+      "cpc": true,
+      "gcc": false,
+      "notes": "",
+      "sourceRow": 38
+    },
+    {
+      "code": "4.41",
+      "regulation": "ASTM F963: Toy Chests",
+      "cpc": true,
+      "gcc": false,
+      "notes": "",
+      "sourceRow": 39
+    },
+    {
+      "code": "5",
+      "regulation": "ASTM F963: Labeling Requirements (as applicable)",
+      "cpc": true,
+      "gcc": false,
+      "notes": "Labeling must be compliant and certified, but third party testing is not required.",
+      "sourceRow": 40
+    },
+    {
+      "code": "6",
+      "regulation": "ASTM F963: Instructional Literature (as applicable)",
+      "cpc": true,
+      "gcc": false,
+      "notes": "Instructional literature must be compliant and certified, but third party testing is not required.",
+      "sourceRow": 41
+    },
+    {
+      "code": "7",
+      "regulation": "ASTM F963: Producter's Markings (as applicable)",
+      "cpc": true,
+      "gcc": false,
+      "notes": "Producer's markings must be compliant and certified, but third party testing is not required.",
+      "sourceRow": 42
+    },
+    {
+      "code": "1201",
+      "regulation": "16 CFR 1201: Safety Standard for Architectural Glazing Materials",
+      "cpc": false,
+      "gcc": true,
+      "notes": "",
+      "sourceRow": 43
+    },
+    {
+      "code": "1202",
+      "regulation": "16 CFR 1202: Safety Standard for Matchbooks",
+      "cpc": false,
+      "gcc": true,
+      "notes": "",
+      "sourceRow": 44
+    },
+    {
+      "code": "1203",
+      "regulation": "16 CFR 1203: Safety Standard for Bicycle Helmets",
+      "cpc": true,
+      "gcc": true,
+      "notes": "",
+      "sourceRow": 45
+    },
+    {
+      "code": "1204",
+      "regulation": "16 CFR 1204: Safety Standard for Omnidirectional Citizens Band Base Station Antennas",
+      "cpc": false,
+      "gcc": true,
+      "notes": "",
+      "sourceRow": 46
+    },
+    {
+      "code": "1205",
+      "regulation": "16 CFR 1205: Safety Standard for Walk-Behind Power Lawn Mowers",
+      "cpc": false,
+      "gcc": true,
+      "notes": "",
+      "sourceRow": 47
+    },
+    {
+      "code": "1207",
+      "regulation": "16 CFR 1207: Safety Standard for Swimming Pool Slides",
+      "cpc": false,
+      "gcc": true,
+      "notes": "",
+      "sourceRow": 48
+    },
+    {
+      "code": "1209",
+      "regulation": "16 CFR 1209: Safety Standard for Cellulose Insulation",
+      "cpc": false,
+      "gcc": true,
+      "notes": "",
+      "sourceRow": 49
+    },
+    {
+      "code": "1210",
+      "regulation": "16 CFR 1210: Safety Standard for Cigarette Lighters",
+      "cpc": false,
+      "gcc": true,
+      "notes": "",
+      "sourceRow": 50
+    },
+    {
+      "code": "1211",
+      "regulation": "16 CFR 1211: Safety Standard for Automatic Residential Garage Door Operators",
+      "cpc": false,
+      "gcc": true,
+      "notes": "",
+      "sourceRow": 51
+    },
+    {
+      "code": "1212",
+      "regulation": "16 CFR 1212: Safety Standard for Multipurpose Lighters",
+      "cpc": false,
+      "gcc": true,
+      "notes": "",
+      "sourceRow": 52
+    },
+    {
+      "code": "1213",
+      "regulation": "16 CFR 1213: Safety Standard for Entrapment Hazards in Bunk Beds – General Use",
+      "cpc": false,
+      "gcc": true,
+      "notes": "",
+      "sourceRow": 53
+    },
+    {
+      "code": "1215",
+      "regulation": "16 CFR 1215: Safety Standard for Infant Bath Seats",
+      "cpc": true,
+      "gcc": false,
+      "notes": "",
+      "sourceRow": 54
+    },
+    {
+      "code": "1216",
+      "regulation": "16 CFR 1216: Safety Standard for Infant Walkers",
+      "cpc": true,
+      "gcc": false,
+      "notes": "",
+      "sourceRow": 55
+    },
+    {
+      "code": "1217",
+      "regulation": "16 CFR 1217: Safety Standard for Toddler Beds",
+      "cpc": true,
+      "gcc": false,
+      "notes": "",
+      "sourceRow": 56
+    },
+    {
+      "code": "1218",
+      "regulation": "16 CFR 1218: Safety Standard for Bassinets and Cradles",
+      "cpc": true,
+      "gcc": false,
+      "notes": "",
+      "sourceRow": 57
+    },
+    {
+      "code": "1219",
+      "regulation": "16 CFR 1219: Safety Standard for Full-Size Cribs",
+      "cpc": true,
+      "gcc": false,
+      "notes": "",
+      "sourceRow": 58
+    },
+    {
+      "code": "1220",
+      "regulation": "16 CFR 1220: Safety Standard for Non-Full-Size Cribs",
+      "cpc": true,
+      "gcc": false,
+      "notes": "",
+      "sourceRow": 59
+    },
+    {
+      "code": "1221",
+      "regulation": "16 CFR 1221: Safety Standard for Play Yards",
+      "cpc": true,
+      "gcc": false,
+      "notes": "",
+      "sourceRow": 60
+    },
+    {
+      "code": "1222",
+      "regulation": "16 CFR 1222: Safety Standard for Bedside Sleepers",
+      "cpc": true,
+      "gcc": false,
+      "notes": "",
+      "sourceRow": 61
+    },
+    {
+      "code": "1223",
+      "regulation": "16 CFR 1223: Safety Standard for Infant and Cradle Swings",
+      "cpc": true,
+      "gcc": false,
+      "notes": "",
+      "sourceRow": 62
+    },
+    {
+      "code": "1224",
+      "regulation": "16 CFR 1224: Safety Standard for Portable Bedrails",
+      "cpc": true,
+      "gcc": false,
+      "notes": "",
+      "sourceRow": 63
+    },
+    {
+      "code": "1225",
+      "regulation": "16 CFR 1225: Safety Standard for Hand-Held Infant Carriers",
+      "cpc": true,
+      "gcc": false,
+      "notes": "",
+      "sourceRow": 64
+    },
+    {
+      "code": "1226",
+      "regulation": "16 CFR 1226: Safety Standard for Soft Infant and Toddler Carriers",
+      "cpc": true,
+      "gcc": false,
+      "notes": "",
+      "sourceRow": 65
+    },
+    {
+      "code": "1227",
+      "regulation": "16 CFR 1227: Safety Standard for Carriages and Strollers",
+      "cpc": true,
+      "gcc": false,
+      "notes": "",
+      "sourceRow": 66
+    },
+    {
+      "code": "1228",
+      "regulation": "16 CFR 1228: Safety Standard for Sling Carriers",
+      "cpc": true,
+      "gcc": false,
+      "notes": "",
+      "sourceRow": 67
+    },
+    {
+      "code": "1229",
+      "regulation": "16 CFR 1229: Safety Standard for Infant Bouncer Seats",
+      "cpc": true,
+      "gcc": false,
+      "notes": "",
+      "sourceRow": 68
+    },
+    {
+      "code": "1230",
+      "regulation": "16 CFR 1230: Safety Standard for Frame Child Carriers",
+      "cpc": true,
+      "gcc": false,
+      "notes": "",
+      "sourceRow": 69
+    },
+    {
+      "code": "1231",
+      "regulation": "16 CFR 1231: Safety Standard for High Chairs",
+      "cpc": true,
+      "gcc": false,
+      "notes": "",
+      "sourceRow": 70
+    },
+    {
+      "code": "1232",
+      "regulation": "16 CFR 1232: Safety Standard for Children's Folding Chairs and Children's Folding Stools",
+      "cpc": true,
+      "gcc": false,
+      "notes": "",
+      "sourceRow": 71
+    },
+    {
+      "code": "1233",
+      "regulation": "16 CFR 1233: Safety Standard for Portable Hook-On Chairs",
+      "cpc": true,
+      "gcc": false,
+      "notes": "",
+      "sourceRow": 72
+    },
+    {
+      "code": "1234",
+      "regulation": "16 CFR 1234: Safety Standard for Infant Bath Tubs",
+      "cpc": true,
+      "gcc": false,
+      "notes": "",
+      "sourceRow": 73
+    },
+    {
+      "code": "1235",
+      "regulation": "16 CFR 1235: Safety Standard for Baby Changing Products",
+      "cpc": true,
+      "gcc": false,
+      "notes": "",
+      "sourceRow": 74
+    },
+    {
+      "code": "1236",
+      "regulation": "16 CFR 1236: Safety Standard for Infant Sleep Products",
+      "cpc": true,
+      "gcc": false,
+      "notes": "",
+      "sourceRow": 75
+    },
+    {
+      "code": "1237",
+      "regulation": "16 CFR 1237: Safety Standard for Booster Seats",
+      "cpc": true,
+      "gcc": false,
+      "notes": "",
+      "sourceRow": 76
+    },
+    {
+      "code": "1238",
+      "regulation": "16 CFR 1238: Safety Standard for Stationary Activity Centers",
+      "cpc": true,
+      "gcc": false,
+      "notes": "",
+      "sourceRow": 77
+    },
+    {
+      "code": "1239",
+      "regulation": "16 CFR 1239:  Safety Standard for Gates and Enclosures",
+      "cpc": true,
+      "gcc": false,
+      "notes": "",
+      "sourceRow": 78
+    },
+    {
+      "code": "1241",
+      "regulation": "16 CFR 1241: Safety Standard for Crib Mattresses",
+      "cpc": true,
+      "gcc": false,
+      "notes": "",
+      "sourceRow": 79
+    },
+    {
+      "code": "1242",
+      "regulation": "16 CFR 1242: Safety Standard for Nursing Pillows",
+      "cpc": true,
+      "gcc": false,
+      "notes": "",
+      "sourceRow": 80
+    },
+    {
+      "code": "1243",
+      "regulation": "16 CFR 1243: Safety Standard for Infant Support Cushions",
+      "cpc": true,
+      "gcc": false,
+      "notes": "",
+      "sourceRow": 81
+    },
+    {
+      "code": "1250.4",
+      "regulation": "16 CFR 1250.4: Safety Standard for Water Beads",
+      "cpc": true,
+      "gcc": false,
+      "notes": "Effective date 3/12/2026",
+      "sourceRow": 82
+    },
+    {
+      "code": "1250.5",
+      "regulation": "16 CFR 1250.5: Safety Standard for Neck Floats",
+      "cpc": true,
+      "gcc": false,
+      "notes": "Effective date 6/15/2026",
+      "sourceRow": 83
+    },
+    {
+      "code": "1261",
+      "regulation": "16 CFR 1261: Safety Standard for Clothing Storage Units",
+      "cpc": true,
+      "gcc": true,
+      "notes": "",
+      "sourceRow": 84
+    },
+    {
+      "code": "1262",
+      "regulation": "16 CFR 1262: Safety Standard for Magnets",
+      "cpc": true,
+      "gcc": true,
+      "notes": "",
+      "sourceRow": 85
+    },
+    {
+      "code": "1263.3",
+      "regulation": "16 CFR 1263.3: Requirements for Button Cell or Coin Batteries and Consumer Products Containing Such Batteries",
+      "cpc": true,
+      "gcc": true,
+      "notes": "",
+      "sourceRow": 86
+    },
+    {
+      "code": "1263.4",
+      "regulation": "16 CFR 1263.4: Labeling of Button Cell or Coin Battery Packaging",
+      "cpc": false,
+      "gcc": true,
+      "notes": "",
+      "sourceRow": 87
+    },
+    {
+      "code": "1270",
+      "regulation": "16 CFR 1270: Safety Standard for Adult Portable Bedrails",
+      "cpc": false,
+      "gcc": true,
+      "notes": "",
+      "sourceRow": 88
+    },
+    {
+      "code": "1272",
+      "regulation": "16 CFR 1272: Marking of Toy, Look-Alike, and Imitation Firearms",
+      "cpc": true,
+      "gcc": true,
+      "notes": "Toy guns subject to ASTM F963 must be certified under both the toy standard and 16 CFR 1272",
+      "sourceRow": 89
+    },
+    {
+      "code": "1278a",
+      "regulation": "15 USC 1278a: Total Lead Content for Children's Products",
+      "cpc": true,
+      "gcc": false,
+      "notes": "",
+      "sourceRow": 90
+    },
+    {
+      "code": "1301",
+      "regulation": "16 CFR 1301: Ban of Unstable Refuse Bins",
+      "cpc": false,
+      "gcc": true,
+      "notes": "",
+      "sourceRow": 91
+    },
+    {
+      "code": "1303",
+      "regulation": "16 CFR 1303: Ban of Lead-Containing Paint and Certain Consumer Products Bearing Lead-Containing Paint",
+      "cpc": true,
+      "gcc": true,
+      "notes": "",
+      "sourceRow": 92
+    },
+    {
+      "code": "1304",
+      "regulation": "16 CFR 1304: Ban of Consumer Patching Compounds Containing Respirable Free-Form Asbestos",
+      "cpc": false,
+      "gcc": true,
+      "notes": "",
+      "sourceRow": 93
+    },
+    {
+      "code": "1305",
+      "regulation": "16 CFR 1305: Ban of Artificial Emberizing Materials (Ash and Embers) Containing Respirable Free-Form Asbestos",
+      "cpc": false,
+      "gcc": true,
+      "notes": "",
+      "sourceRow": 94
+    },
+    {
+      "code": "1306",
+      "regulation": "16 CFR 1306: Ban of Hazardous Lawn Darts",
+      "cpc": false,
+      "gcc": true,
+      "notes": "",
+      "sourceRow": 95
+    },
+    {
+      "code": "1307",
+      "regulation": "16 CFR 1307: Prohibition of Children's Toys and Child Care Articles Containing Specified Phthalates",
+      "cpc": true,
+      "gcc": false,
+      "notes": "",
+      "sourceRow": 96
+    },
+    {
+      "code": "1420",
+      "regulation": "16 CFR 1420: Requirements for All Terrain Vehicles (ATVs)",
+      "cpc": true,
+      "gcc": true,
+      "notes": "",
+      "sourceRow": 97
+    },
+    {
+      "code": "1450",
+      "regulation": "16 CFR 1450: Safety Standard for Swimming Pool and Spa Drain Covers",
+      "cpc": false,
+      "gcc": true,
+      "notes": "",
+      "sourceRow": 98
+    },
+    {
+      "code": "1460",
+      "regulation": "16 CFR 1460: Safety Standard for Child-Resistance for Closures on Portable Gas Containers",
+      "cpc": false,
+      "gcc": true,
+      "notes": "",
+      "sourceRow": 99
+    },
+    {
+      "code": "1461",
+      "regulation": "16 CFR 1461: Portable Fuel Container Safety Act Regulation",
+      "cpc": false,
+      "gcc": true,
+      "notes": "",
+      "sourceRow": 100
+    },
+    {
+      "code": "1472a",
+      "regulation": "15 USC 1472a: Special Packaging for Liquid Nicotine (CNPPA)",
+      "cpc": false,
+      "gcc": true,
+      "notes": "",
+      "sourceRow": 101
+    },
+    {
+      "code": "1500.17(a)(13)",
+      "regulation": "16 CFR 1500.17(a)(13): Ban of Candles with Metal-Cored Wicks",
+      "cpc": false,
+      "gcc": true,
+      "notes": "",
+      "sourceRow": 102
+    },
+    {
+      "code": "1500.86(a)(5)",
+      "regulation": "16 CFR 1500.86(a)(5): Exemption from Classification as a Banned Toy for Clacker Balls",
+      "cpc": true,
+      "gcc": false,
+      "notes": "",
+      "sourceRow": 103
+    },
+    {
+      "code": "1500.86(a)(7)",
+      "regulation": "16 CFR 1500.86(a)(7): Exemption from Classification as a Banned Toy for Dive Sticks and Other Similar Articles (Degree of Axis from Vertical)",
+      "cpc": true,
+      "gcc": false,
+      "notes": "",
+      "sourceRow": 104
+    },
+    {
+      "code": "1500.86(a)(8)",
+      "regulation": "16 CFR 1500.86(a)(8): Exemption from Classification as a Banned Toy for Dive Sticks and Other Similar Articles (Maximum Force)",
+      "cpc": true,
+      "gcc": false,
+      "notes": "",
+      "sourceRow": 105
+    },
+    {
+      "code": "1501",
+      "regulation": "16 CFR 1501: Method for Identifying Toys and Other Articles Intended For Use By Children Under 3 Years of Age Which Present Choking Aspiration, Or Ingestion Hazards Because of Small Parts",
+      "cpc": true,
+      "gcc": false,
+      "notes": "",
+      "sourceRow": 106
+    },
+    {
+      "code": "1505",
+      "regulation": "16 CFR 1505: Requirements for Electrically Operated Toys or Other Electrically Operated Articles Intended for Children",
+      "cpc": true,
+      "gcc": false,
+      "notes": "",
+      "sourceRow": 107
+    },
+    {
+      "code": "1507",
+      "regulation": "16 CFR 1507: Fireworks Devices",
+      "cpc": false,
+      "gcc": true,
+      "notes": "",
+      "sourceRow": 108
+    },
+    {
+      "code": "1510",
+      "regulation": "16 CFR 1510: Safety Standards for Rattles",
+      "cpc": true,
+      "gcc": false,
+      "notes": "",
+      "sourceRow": 109
+    },
+    {
+      "code": "1511",
+      "regulation": "16 CFR 1511: Requirements for Pacifiers",
+      "cpc": true,
+      "gcc": false,
+      "notes": "",
+      "sourceRow": 110
+    },
+    {
+      "code": "1512",
+      "regulation": "16 CFR 1512: Requirements for Bicycles",
+      "cpc": true,
+      "gcc": true,
+      "notes": "",
+      "sourceRow": 111
+    },
+    {
+      "code": "1513",
+      "regulation": "16 CFR 1513: Safety Standard for Entrapment Hazards in Bunk Beds – Children's",
+      "cpc": true,
+      "gcc": false,
+      "notes": "",
+      "sourceRow": 112
+    },
+    {
+      "code": "1610",
+      "regulation": "16 CFR 1610: Standard for the Flammability of Clothing Textiles",
+      "cpc": true,
+      "gcc": true,
+      "notes": "",
+      "sourceRow": 113
+    },
+    {
+      "code": "1611",
+      "regulation": "16 CFR 1611: Standard for the Flammability of Vinyl Plastic Film",
+      "cpc": true,
+      "gcc": true,
+      "notes": "",
+      "sourceRow": 114
+    },
+    {
+      "code": "1615",
+      "regulation": "16 CFR 1615: Safety Standard for the Flammability of Children’s Sleepwear: Sizes 0 through 6X",
+      "cpc": true,
+      "gcc": false,
+      "notes": "",
+      "sourceRow": 115
+    },
+    {
+      "code": "1616",
+      "regulation": "16 CFR 1616: Safety Standard for the Flammability of Children’s Sleepwear: Sizes 7 through 14",
+      "cpc": true,
+      "gcc": false,
+      "notes": "",
+      "sourceRow": 116
+    },
+    {
+      "code": "1630",
+      "regulation": "16 CFR 1630: Standard for the Surface Flammability of Carpets And Rugs",
+      "cpc": true,
+      "gcc": true,
+      "notes": "",
+      "sourceRow": 117
+    },
+    {
+      "code": "1631",
+      "regulation": "16 CFR 1631: Standard for the Surface Flammability of Small Carpets and Rugs",
+      "cpc": true,
+      "gcc": true,
+      "notes": "",
+      "sourceRow": 118
+    },
+    {
+      "code": "1632",
+      "regulation": "16 CFR 1632: Standard for the Flammability of Mattresses and Mattress Pads",
+      "cpc": true,
+      "gcc": true,
+      "notes": "",
+      "sourceRow": 119
+    },
+    {
+      "code": "1633",
+      "regulation": "16 CFR 1633: Standard for the Flammability (Open Flame)of Mattress Sets",
+      "cpc": true,
+      "gcc": true,
+      "notes": "",
+      "sourceRow": 120
+    },
+    {
+      "code": "1700",
+      "regulation": "16 CFR 1700: Standard for Poison Prevention Packaging",
+      "cpc": false,
+      "gcc": true,
+      "notes": "",
+      "sourceRow": 121
+    },
+    {
+      "code": "1750",
+      "regulation": "16 CFR 1750: Standard for Devices to Permit the Opening of Household Refrigerator Doors from the Inside",
+      "cpc": false,
+      "gcc": true,
+      "notes": "",
+      "sourceRow": 122
+    },
+    {
+      "code": "2056c",
+      "regulation": "15 USC 2056c: Requirements for Sulfur Content in Drywall",
+      "cpc": false,
+      "gcc": true,
+      "notes": "",
+      "sourceRow": 123
+    },
+    {
+      "code": "2056e",
+      "regulation": "15 USC 2056e: Special Packaging for Button Cell or Coin Battery",
+      "cpc": false,
+      "gcc": true,
+      "notes": "",
+      "sourceRow": 124
+    }
+  ],
+  "noCertificateRequired": [
+    {
+      "code": "1500.3",
+      "description": "FHSA Labeling",
+      "notes": "If the only applicable requirement is labeling under the FHSA, compliance is required but certification is not",
+      "sourceRow": 127
+    },
+    {
+      "code": "1500.14(b)(8)",
+      "description": "Art Materials",
+      "notes": "Compliance is required but certification is not",
+      "sourceRow": 128
+    },
+    {
+      "code": "1500.17",
+      "description": "Certain bans under 16 CFR § 1500.17",
+      "notes": "Compliance is required but certification is not unless the Commission voted to include the ban in the list of certificate requirements above; see 78 FR 28080",
+      "sourceRow": 129
+    },
+    {
+      "code": "1610",
+      "description": "Adult Wearing Apparel",
+      "notes": "If meets requirements for the Commission enforcement discretion (81 FR 12587) and no other rules requiring certification apply",
+      "sourceRow": 130
+    },
+    {
+      "code": "1640",
+      "description": "Upholstered Furniture",
+      "notes": "Statutory and regulatory certificate exemption",
+      "sourceRow": 131
+    },
+    {
+      "code": "1750",
+      "description": "Refrigerator Doors",
+      "notes": "If meets requirements for the Commission enforcement discretion (84 FR 37767) and no other rules requiring certification apply",
+      "sourceRow": 132
+    }
+  ],
+  "testingExclusions": [
+    {
+      "applicableCitation": "4.14",
+      "code": "4.14.6",
+      "regulation": "ASTM F963: Exemption for straps used for waist restraints on ride-on toys are exempt from the free length and loop requirements",
+      "productCategory": "Toy Standard: Cords, Straps, and Elastics",
+      "cpc": true,
+      "gcc": false,
+      "notes": "",
+      "sourceRow": 2
+    },
+    {
+      "applicableCitation": "4.37",
+      "code": "4.37.2",
+      "regulation": "ASTM F963: Exemptions for paddle balls and  for sport balls with wrist or ankle straps longer than 70 cm (27.6 in) intended to be kicked or thrown and returned to the user",
+      "productCategory": "Toy Standard: Yo-Yo Elastic Tether Toys",
+      "cpc": true,
+      "gcc": false,
+      "notes": "",
+      "sourceRow": 3
+    },
+    {
+      "applicableCitation": "4.38",
+      "code": "4.38.3",
+      "regulation": "ASTM F963: Exemption for magnetic/electrical experimental sets intended for children eight years of age and over that contain a loose as-received hazardous magnet or a loose as-received hazardous magnetic component, or both.",
+      "productCategory": "Toy Standard: Magnets",
+      "cpc": true,
+      "gcc": false,
+      "notes": "",
+      "sourceRow": 4
+    },
+    {
+      "applicableCitation": "4.39",
+      "code": "4.39.2",
+      "regulation": "ASTM F963: Exemption for handles that are connected to the toy with a hinge and handles made from a pliable material",
+      "productCategory": "Toy Standard: Jaw Entrapment in Handles and Steering Wheels",
+      "cpc": true,
+      "gcc": false,
+      "notes": "",
+      "sourceRow": 5
+    },
+    {
+      "applicableCitation": "4.3.5.2",
+      "code": "1251.2",
+      "regulation": "16 CFR 1251.2: Determinations regarding heavy elements for unfinished and untreated wood",
+      "productCategory": "Toy Standard: Heavy elements",
+      "cpc": true,
+      "gcc": false,
+      "notes": "",
+      "sourceRow": 6
+    },
+    {
+      "applicableCitation": "1205",
+      "code": "1205.1(c)(2)",
+      "regulation": "16 CFR 1205.1(c)(2): Exclusions from standard for walk-behind power lawn mowers for reel-type power lawn mowers",
+      "productCategory": "Power Mowers",
+      "cpc": false,
+      "gcc": true,
+      "notes": "",
+      "sourceRow": 7
+    },
+    {
+      "applicableCitation": "1211",
+      "code": "1211.24(b)",
+      "regulation": "16 CFR 1211.24(b): Exception for UL listed operators from  certification labeling requirement",
+      "productCategory": "Automatic Residential Garage Door Operators",
+      "cpc": false,
+      "gcc": true,
+      "notes": "",
+      "sourceRow": 8
+    },
+    {
+      "applicableCitation": "1278a",
+      "code": "1252.3(a)(1)",
+      "regulation": "16 CFR 1252.3(a)(1): Determinations regarding lead for particleboard that is untreated and unfinished made from virgin wood or pre-consumer wood waste",
+      "productCategory": "Lead Content",
+      "cpc": true,
+      "gcc": false,
+      "notes": "",
+      "sourceRow": 9
+    },
+    {
+      "applicableCitation": "1278a",
+      "code": "1252.3(a)(2)",
+      "regulation": "16 CFR 1252.3(a)(2): Determinations regarding lead for hardwood plywood that is untreated and unfinished made from virgin wood or pre-consumer wood waste",
+      "productCategory": "Lead Content",
+      "cpc": true,
+      "gcc": false,
+      "notes": "",
+      "sourceRow": 10
+    },
+    {
+      "applicableCitation": "1278a",
+      "code": "1252.3(a)(3)",
+      "regulation": "16 CFR 1252.3(a)(3): Determinations regarding lead for medium-density fiberboard that is untreated and unfinished made from virgin wood or pre-consumer wood waste.",
+      "productCategory": "Lead Content",
+      "cpc": true,
+      "gcc": false,
+      "notes": "",
+      "sourceRow": 11
+    },
+    {
+      "applicableCitation": "4.3.5.2",
+      "code": "1252.3(b)(1)",
+      "regulation": "16 CFR 1252.3(b)(1): Determinations regarding heavy elements for particleboard that is untreated and unfinished made from virgin wood or pre-consumer wood waste",
+      "productCategory": "Toy Standard: Heavy elements",
+      "cpc": true,
+      "gcc": false,
+      "notes": "",
+      "sourceRow": 12
+    },
+    {
+      "applicableCitation": "4.3.5.2",
+      "code": "1252.3(b)(2)",
+      "regulation": "16 CFR 1252.3(b)(2): Determinations regarding heavy elements for hardwood plywood that is untreated and unfinished made from virgin wood or pre-consumer wood waste",
+      "productCategory": "Toy Standard: Heavy elements",
+      "cpc": true,
+      "gcc": false,
+      "notes": "",
+      "sourceRow": 13
+    },
+    {
+      "applicableCitation": "4.3.5.2",
+      "code": "1252.3(b)(3)",
+      "regulation": "16 CFR 1252.3(b)(3): Determinations regarding heavy elements for medium-density fiberboard that is untreated and unfinished made from virgin wood or pre-consumer wood waste.",
+      "productCategory": "Toy Standard: Heavy elements",
+      "cpc": true,
+      "gcc": false,
+      "notes": "",
+      "sourceRow": 14
+    },
+    {
+      "applicableCitation": "1307",
+      "code": "1252.3(c)(1)",
+      "regulation": "16 CFR 1252.3(c)(1): Determinations regarding phthalates for particleboard that is untreated and unfinished made from virgin wood or pre-consumer wood waste",
+      "productCategory": "Phthalates: Part 1307",
+      "cpc": true,
+      "gcc": false,
+      "notes": "",
+      "sourceRow": 15
+    },
+    {
+      "applicableCitation": "1307",
+      "code": "1252.3(c)(2)",
+      "regulation": "16 CFR 1252.3(c)(2): Determinations regarding phthalates for hardwood plywood that is untreated and unfinished made from virgin wood or pre-consumer wood waste and does not contain polyvinyl acetate (PVAc) adhesive formulations",
+      "productCategory": "Phthalates: Part 1307",
+      "cpc": true,
+      "gcc": false,
+      "notes": "",
+      "sourceRow": 16
+    },
+    {
+      "applicableCitation": "1307",
+      "code": "1252.3(c)(3)",
+      "regulation": "16 CFR 1252.3(c)(3): Determinations regarding phthalates for medium-density fiberboard that is untreated and unfinished made from virgin wood or pre-consumer wood waste.",
+      "productCategory": "Phthalates: Part 1307",
+      "cpc": true,
+      "gcc": false,
+      "notes": "",
+      "sourceRow": 17
+    },
+    {
+      "applicableCitation": "4.3.5.2",
+      "code": "1253.2(b)(1)",
+      "regulation": "16 CFR 1253.2(b)(1): Determinations regarding heavy metals for nylon",
+      "productCategory": "Toy Standard: Heavy elements",
+      "cpc": true,
+      "gcc": false,
+      "notes": "",
+      "sourceRow": 18
+    },
+    {
+      "applicableCitation": "4.3.5.2",
+      "code": "1253.2(b)(2)",
+      "regulation": "16 CFR 1253.2(b)(2): Determinations regarding heavy metals for polyurethane (spandex)",
+      "productCategory": "Toy Standard: Heavy elements",
+      "cpc": true,
+      "gcc": false,
+      "notes": "",
+      "sourceRow": 19
+    },
+    {
+      "applicableCitation": "4.3.5.2",
+      "code": "1253.2(b)(3)",
+      "regulation": "16 CFR 1253.2(b)(3): Determinations regarding heavy metals for viscose rayon",
+      "productCategory": "Toy Standard: Heavy elements",
+      "cpc": true,
+      "gcc": false,
+      "notes": "",
+      "sourceRow": 20
+    },
+    {
+      "applicableCitation": "4.3.5.2",
+      "code": "1253.2(b)(4)",
+      "regulation": "16 CFR 1253.2(b)(4): Determinations regarding heavy metals for acrylic and modacrylic",
+      "productCategory": "Toy Standard: Heavy elements",
+      "cpc": true,
+      "gcc": false,
+      "notes": "",
+      "sourceRow": 21
+    },
+    {
+      "applicableCitation": "4.3.5.2",
+      "code": "1253.2(b)(5)",
+      "regulation": "16 CFR 1253.2(b)(5): Determinations regarding heavy metals for natural rubber latex",
+      "productCategory": "Toy Standard: Heavy elements",
+      "cpc": true,
+      "gcc": false,
+      "notes": "",
+      "sourceRow": 22
+    },
+    {
+      "applicableCitation": "1307",
+      "code": "1253.2(c)(1)",
+      "regulation": "16 CFR 1253.2(c)(1): Determinations regarding phthalates for polyester (polyethylene terephthalate, PET)",
+      "productCategory": "Phthalates: Part 1307",
+      "cpc": true,
+      "gcc": false,
+      "notes": "",
+      "sourceRow": 23
+    },
+    {
+      "applicableCitation": "1307",
+      "code": "1253.2(c)(2)",
+      "regulation": "16 CFR 1253.2(c)(2): Determinations regarding phthalates for nylon",
+      "productCategory": "Phthalates: Part 1307",
+      "cpc": true,
+      "gcc": false,
+      "notes": "",
+      "sourceRow": 24
+    },
+    {
+      "applicableCitation": "1307",
+      "code": "1253.2(c)(3)",
+      "regulation": "16 CFR 1253.2(c)(3): Determinations regarding phthalates for polyurethane (spandex)",
+      "productCategory": "Phthalates: Part 1307",
+      "cpc": true,
+      "gcc": false,
+      "notes": "",
+      "sourceRow": 25
+    },
+    {
+      "applicableCitation": "1307",
+      "code": "1253.2(c)(4)",
+      "regulation": "16 CFR 1253.2(c)(4): Determinations regarding phthalates for viscose rayon",
+      "productCategory": "Phthalates: Part 1307",
+      "cpc": true,
+      "gcc": false,
+      "notes": "",
+      "sourceRow": 26
+    },
+    {
+      "applicableCitation": "1307",
+      "code": "1253.2(c)(5)",
+      "regulation": "16 CFR 1253.2(c)(5): Determinations regarding phthalates for acrylic and modacrylic",
+      "productCategory": "Phthalates: Part 1307",
+      "cpc": true,
+      "gcc": false,
+      "notes": "",
+      "sourceRow": 27
+    },
+    {
+      "applicableCitation": "1307",
+      "code": "1253.2(c)(6)",
+      "regulation": "16 CFR 1253.2(c)(6): Determinations regarding phthalates for natural rubber latex",
+      "productCategory": "Phthalates: Part 1307",
+      "cpc": true,
+      "gcc": false,
+      "notes": "",
+      "sourceRow": 28
+    },
+    {
+      "applicableCitation": "1307",
+      "code": "1308.2(a)(1)",
+      "regulation": "16 CFR 1308.2(a)(1): Determinations regarding phthalates for polypropylene (PP) with specific additives",
+      "productCategory": "Phthalates: Part 1307",
+      "cpc": true,
+      "gcc": false,
+      "notes": "",
+      "sourceRow": 29
+    },
+    {
+      "applicableCitation": "1307",
+      "code": "1308.2(a)(2)",
+      "regulation": "16 CFR 1308.2(a)(2): Determinations regarding phthalates for polyethylene (PE) with specific additives",
+      "productCategory": "Phthalates: Part 1307",
+      "cpc": true,
+      "gcc": false,
+      "notes": "",
+      "sourceRow": 30
+    },
+    {
+      "applicableCitation": "1307",
+      "code": "1308.2(a)(3)",
+      "regulation": "16 CFR 1308.2(a)(3): Determinations regarding phthalates for general purpose polystyrene (GPPS), medium-impact polystyrene (MIPS), high-impact polystyrene (HIPS), and super high-impact polystyrene (SHIPS) with specific additives",
+      "productCategory": "Phthalates: Part 1307",
+      "cpc": true,
+      "gcc": false,
+      "notes": "",
+      "sourceRow": 31
+    },
+    {
+      "applicableCitation": "1307",
+      "code": "1308.2(a)(4)",
+      "regulation": "16 CFR 1308.2(a)(4): Determinations regarding phthalates for acrylonitrile butadiene styrene (ABS) with specific additives",
+      "productCategory": "Phthalates: Part 1307",
+      "cpc": true,
+      "gcc": false,
+      "notes": "",
+      "sourceRow": 32
+    },
+    {
+      "applicableCitation": "1278a",
+      "code": "1500.88(d)(1)",
+      "regulation": "16 CFR 1500.88(d)(2): Exemption from lead limit under 15 USC 1278a for lead blended into the glass of cathod ray tubes, eletronic components, and fluorescent tubes in electronic devices",
+      "productCategory": "Lead Content",
+      "cpc": true,
+      "gcc": false,
+      "notes": "",
+      "sourceRow": 33
+    },
+    {
+      "applicableCitation": "1278a",
+      "code": "1500.88(d)(5)",
+      "regulation": "16 CFR 1500.88(d)(5): Exemption from lead limit under 15 USC 1278a for lead used in lead-bronze bearing shells and bushings in electronic devices",
+      "productCategory": "Lead Content",
+      "cpc": true,
+      "gcc": false,
+      "notes": "",
+      "sourceRow": 34
+    },
+    {
+      "applicableCitation": "1278a",
+      "code": "1500.88(d)(6)",
+      "regulation": "16 CFR 1500.88(d)(6): Exemption from lead limit under 15 USC 1278a for lead used in compliant pin connector systems in electronic devices",
+      "productCategory": "Lead Content",
+      "cpc": true,
+      "gcc": false,
+      "notes": "",
+      "sourceRow": 35
+    },
+    {
+      "applicableCitation": "1278a",
+      "code": "1500.88(d)(7)",
+      "regulation": "16 CFR 1500.88(d)(7): Exemption from lead limit under 15 USC 1278a for lead used in optical and filter glass in electronic devices",
+      "productCategory": "Lead Content",
+      "cpc": true,
+      "gcc": false,
+      "notes": "",
+      "sourceRow": 36
+    },
+    {
+      "applicableCitation": "1278a",
+      "code": "1500.88(d)(8)",
+      "regulation": "16 CFR 1500.88(d)(5): Exemption from lead limit under 15 USC 1278a for lead oxide in plasma display panels and surface conduction electron emitter displays in electronic devices",
+      "productCategory": "Lead Content",
+      "cpc": true,
+      "gcc": false,
+      "notes": "",
+      "sourceRow": 37
+    },
+    {
+      "applicableCitation": "1278a",
+      "code": "1500.88(d)(9)",
+      "regulation": "16 CFR 1500.88(d)(5): Exemption from lead limit under 15 USC 1278a for lead oxide in the glass envelope of black light blue lamps in electronic devices",
+      "productCategory": "Lead Content",
+      "cpc": true,
+      "gcc": false,
+      "notes": "",
+      "sourceRow": 38
+    },
+    {
+      "applicableCitation": "1278a",
+      "code": "1500.91(d)(1)",
+      "regulation": "16 CFR 1500.91(d)(1): Determination regarding lead content for precious gemstones",
+      "productCategory": "Lead Content",
+      "cpc": true,
+      "gcc": false,
+      "notes": "",
+      "sourceRow": 39
+    },
+    {
+      "applicableCitation": "1278a",
+      "code": "1500.91(d)(2)",
+      "regulation": "16 CFR 1500.91(d)(2): Determination regarding lead content for semiprecious gemstones and other minerals",
+      "productCategory": "Lead Content",
+      "cpc": true,
+      "gcc": false,
+      "notes": "",
+      "sourceRow": 40
+    },
+    {
+      "applicableCitation": "1278a",
+      "code": "1500.91(d)(3)",
+      "regulation": "16 CFR 1500.91(d)(3): Determination regarding lead content for natural or cultured pearls",
+      "productCategory": "Lead Content",
+      "cpc": true,
+      "gcc": false,
+      "notes": "",
+      "sourceRow": 41
+    },
+    {
+      "applicableCitation": "1278a",
+      "code": "1500.91(d)(4)",
+      "regulation": "16 CFR 1500.91(d)(4): Determination regarding lead content for wood",
+      "productCategory": "Lead Content",
+      "cpc": true,
+      "gcc": false,
+      "notes": "",
+      "sourceRow": 42
+    },
+    {
+      "applicableCitation": "1278a",
+      "code": "1500.91(d)(5)",
+      "regulation": "16 CFR 1500.91(d)(5): Determination regarding lead content for paper and similar materials made from wood or other cellulosic fiber",
+      "productCategory": "Lead Content",
+      "cpc": true,
+      "gcc": false,
+      "notes": "",
+      "sourceRow": 43
+    },
+    {
+      "applicableCitation": "1278a",
+      "code": "1500.91(d)(6)",
+      "regulation": "16 CFR 1500.91(d)(6): Determination regarding lead content for CMYK process printing inks",
+      "productCategory": "Lead Content",
+      "cpc": true,
+      "gcc": false,
+      "notes": "",
+      "sourceRow": 44
+    },
+    {
+      "applicableCitation": "1278a",
+      "code": "1500.91(d)(7)",
+      "regulation": "16 CFR 1500.91(d)(7): Determination regarding lead content for textiles",
+      "productCategory": "Lead Content",
+      "cpc": true,
+      "gcc": false,
+      "notes": "",
+      "sourceRow": 45
+    },
+    {
+      "applicableCitation": "1278a",
+      "code": "1500.91(d)(8)",
+      "regulation": "16 CFR 1500.91(d)(8): Determination regarding lead content for other plant-derived and animal-derived materials",
+      "productCategory": "Lead Content",
+      "cpc": true,
+      "gcc": false,
+      "notes": "",
+      "sourceRow": 46
+    },
+    {
+      "applicableCitation": "1278a",
+      "code": "1500.91(e)(1)",
+      "regulation": "16 CFR 1500.91(e)(1): Determination regarding lead content for certain surgical steel and stainless steel",
+      "productCategory": "Lead Content",
+      "cpc": true,
+      "gcc": false,
+      "notes": "",
+      "sourceRow": 47
+    },
+    {
+      "applicableCitation": "1278a",
+      "code": "1500.91(e)(2)",
+      "regulation": "16 CFR 1500.91(e)(2): Determination regarding lead content for certain precious metals",
+      "productCategory": "Lead Content",
+      "cpc": true,
+      "gcc": false,
+      "notes": "",
+      "sourceRow": 48
+    },
+    {
+      "applicableCitation": "1610",
+      "code": "1610.1(d)(1)",
+      "regulation": "16 CFR 1610.1(d)(1): Exemption from testing the flammability of clothing and textiles for plain surface fabrics weighing 2.6 ounces per square yard or more",
+      "productCategory": "Wearing Apparel",
+      "cpc": true,
+      "gcc": true,
+      "notes": "",
+      "sourceRow": 49
+    },
+    {
+      "applicableCitation": "1610",
+      "code": "1610.1(d)(2)",
+      "regulation": "16 CFR 1610.2(d)(2): Exemption from testing the flammability of clothing and textiles for fabrics of certain composition",
+      "productCategory": "Wearing Apparel",
+      "cpc": true,
+      "gcc": true,
+      "notes": "",
+      "sourceRow": 50
+    },
+    {
+      "applicableCitation": "1630",
+      "code": "1630.2(b)",
+      "regulation": "16 CFR 1630.2(b): Exclusion from surface flammability standard for one of a kind carpet or rugs, such as an antique, an oriental, or a hide",
+      "productCategory": "Large Carpets and Rugs",
+      "cpc": true,
+      "gcc": true,
+      "notes": "",
+      "sourceRow": 51
+    },
+    {
+      "applicableCitation": "1631",
+      "code": "1631.2(b)",
+      "regulation": "16 CFR 1631.2(b): Exclusion from surface flammability standard for one of a kind carpet or rugs, such as an antique, an oriental, or a hide",
+      "productCategory": "Small Carpets and Rugs",
+      "cpc": true,
+      "gcc": true,
+      "notes": "",
+      "sourceRow": 52
+    },
+    {
+      "applicableCitation": "1278a",
+      "code": "1278a(b)(5)",
+      "regulation": "15 USC 1278a(b)(5): Exemption from lead limit for off-highway vehicles",
+      "productCategory": "Lead content",
+      "cpc": true,
+      "gcc": false,
+      "notes": "",
+      "sourceRow": 53
+    },
+    {
+      "applicableCitation": "1278a",
+      "code": "1278a(b)(7)",
+      "regulation": "15 USC 1278a(b)(7): Exemption from lead limit for used children's products",
+      "productCategory": "Lead Content",
+      "cpc": true,
+      "gcc": false,
+      "notes": "",
+      "sourceRow": 54
+    }
+  ]
+}

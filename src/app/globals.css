@@ -11,9 +11,37 @@ body {
 }
 
 main {
-  max-width: 760px;
+  max-width: 1180px;
   margin: 0 auto;
-  padding: 48px 24px;
+  padding: 32px 24px 64px;
+}
+
+h1 {
+  margin: 8px 0 4px;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 24px;
+  background: #0f172a;
+}
+
+.topbar nav {
+  display: flex;
+  gap: 20px;
+}
+
+.topbar a {
+  color: #e2e8f0;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.topbar a:hover {
+  text-decoration: underline;
 }
 
 .card {
@@ -22,6 +50,7 @@ main {
   border-radius: 10px;
   padding: 20px 24px;
   margin-top: 20px;
+  overflow-x: auto;
 }
 
 .badge {
@@ -32,4 +61,156 @@ main {
   border-radius: 999px;
   background: #e0f2fe;
   color: #075985;
+}
+
+.status {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+.status-ok {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.status-warn {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.status-block {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.status-info {
+  background: #e2e8f0;
+  color: #334155;
+}
+
+.alert {
+  border-left: 4px solid #d97706;
+  background: #fffbeb;
+  padding: 12px 16px;
+  border-radius: 6px;
+  margin: 12px 0;
+}
+
+.alert-block {
+  border-left-color: #dc2626;
+  background: #fef2f2;
+}
+
+.alert-info {
+  border-left-color: #2563eb;
+  background: #eff6ff;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+th,
+td {
+  text-align: left;
+  vertical-align: top;
+  padding: 8px 10px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+th {
+  background: #f1f5f9;
+  font-weight: 600;
+}
+
+code,
+.mono {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 13px;
+}
+
+.exact {
+  white-space: pre;
+  background: #f1f5f9;
+  padding: 1px 4px;
+  border-radius: 4px;
+}
+
+.quote {
+  font-style: italic;
+  color: #334155;
+  border-left: 3px solid #cbd5e1;
+  padding-left: 8px;
+}
+
+.muted {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.row-approved {
+  background: #f0fdf4;
+}
+
+.tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 12px 0;
+}
+
+.tabs a {
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  text-decoration: none;
+  color: #0f172a;
+}
+
+.tabs a[aria-current="page"] {
+  background: #0f172a;
+  color: #ffffff;
+}
+
+button,
+.button {
+  font: inherit;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid #0f172a;
+  background: #0f172a;
+  color: #ffffff;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+}
+
+button:disabled {
+  background: #94a3b8;
+  border-color: #94a3b8;
+  cursor: not-allowed;
+}
+
+.button-secondary {
+  background: #ffffff;
+  color: #0f172a;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+
+output.alert {
+  display: block;
 }

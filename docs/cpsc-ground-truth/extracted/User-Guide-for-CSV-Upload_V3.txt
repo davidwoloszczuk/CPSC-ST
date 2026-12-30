@@ -1,0 +1,691 @@
+eFiling User Guide for CSV Upload
+
+User Guide                         for  CSV  Upload
+
+December 2025
+
+Version 3.0
+
+                                                     1 of 10
+eFiling User Guide for CSV Upload
+
+Version/Revision Log
+
+Date        Version No.            Description                                    Page #  Author
+
+9/18/2023   1.0                    Initial version                                ALL     B. Holsey
+
+7/31/2024   2.0                    •  “Awaiting Certification” update guidance    4       B. Holsey
+
+                                   •  Added Testing Exclusion guidance            5
+
+                                   •  Added length limits to Field Details        5-8
+
+11/20/2025  3.0                    •  Added language to support certifying        ALL     B. Holsey
+
+                                      certificates as part of the upload process
+
+                                   •  Added sections detailing both certificate
+
+                                      update processes
+
+                                   •  Added component testing fields
+
+                                   •  Minor text updates throughout document
+
+Contents
+
+Bulk Upload Template Overview...................................................................................................3
+
+Important Things to Know About the Template File ..................................................................... 3
+
+      File Format ....................................................................................................................................... 3
+
+      Formatting Dates ............................................................................................................................. 3
+
+      Do Not Include Commas................................................................................................................... 3
+
+Upload Process Overview ............................................................................................................. 4
+
+Updating Data on an Existing Certificate Entry ............................................................................. 4
+
+Creating a New Version of an Existing Certificate ......................................................................... 5
+
+Trade Party Management ............................................................................................................. 5
+
+      GLNs ................................................................................................................................................. 5
+
+      Alternate IDs .................................................................................................................................... 5
+
+      Adding Trade Parties Using the Product Registry ............................................................................ 6
+
+      Adding Trade Parties Using CSV Upload .......................................................................................... 6
+
+      Adding More Than One Lab Using CSV Upload................................................................................ 6
+
+Field Details...................................................................................................................................7
+
+      Required Fields ................................................................................................................................. 7
+
+      Contingent Fields.............................................................................................................................. 8
+
+      Optional Fields ............................................................................................................................... 10
+
+Additional Support ...................................................................................................................... 10
+
+                                                                                                                                                   2 of 10
+eFiling User Guide for CSV Upload
+
+Bulk Upload Template Overview
+
+Users of the CPSC Product Registry application can provide product certificate data using multiple
+
+methods. This document provides guidance on the requirements and best practices for individuals
+
+wishing to utilize the bulk import method of providing product certificate data. To upload product data
+
+via a Comma-Separated Value (CSV) file, a user will need Collection Editor permissions or above for the
+
+destination Product Collection.
+
+The bulk upload template file (available on CPSC's website in the eFiling Document Library) is meant to
+
+serve as a starting point for users who wish to take advantage of eFiling's CSV import functionality. The
+
+column names within the template file should not be changed unless additional laboratories are
+
+needed, a scenario addressed in more detail later in this document. The existing rows of product data
+
+contained in the template are meant to function as examples and should be fully deleted before
+
+attempting to upload any data to the Product Registry.
+
+Important Things to Know About the Template File
+
+File Format
+
+Although the bulk upload template is provided as an Excel file, the Product Registry only accepts CSV
+
+files for uploads. Start by filling out the Excel template, then save it as a CSV file just before uploading.
+
+Formatting Dates
+
+Excel may automatically reformat cells it interprets as dates, which can cause issues when uploading to
+
+the Product Registry. The Registry requires specific date formats, so it's important to prevent Excel from
+
+altering them. To do this, manually set the relevant cells to "Text" format. While the CPSC-provided
+
+Excel template already applies this formatting, users should double-check and adjust any date columns
+
+as needed before saving the file as a CSV.
+
+Do Not Include Commas
+
+The CSV format (Comma-Separated Values) uses commas to separate fields, so including commas within
+
+any field value—such as a company name or address—will cause errors during upload. To avoid upload
+
+failures, users must remove all commas from their certificate data (for example, "Example Company,
+
+LLC" should be updated to "Example Company LLC").
+
+                                                                                                               3 of 10
+eFiling User Guide for CSV Upload
+
+Upload Process Overview
+
+1.  Log into the eFiling Product Registry.
+
+2.  Navigate to the Product Collection where you wish to upload data.
+
+3.  Click the "Import" button, located in the upper-right of the collection page.
+
+4.  Drag the CSV file from your computer into the pop-up or click "Browse for file" and select the file.
+
+5.  You will be taken to an import review screen as soon as your file has been parsed. Review the results
+
+    of the attempted import, including any errors being displayed.
+
+6.  If you do not wish to proceed with importing valid products that were identified, you can hit
+
+    "Cancel" and no new product data will be imported. This is a good option if there are errors in your
+
+    CSV file that were identified that you would like to correct before uploading.
+
+7.  If you have permission to certify product certificates, you’ll see a checkbox labeled “Certify valid
+
+    certificates upon importing?” next to the "Import valid products" button.
+
+        •  Check this box to automatically certify all eligible products during import.
+
+        •  If the box is unchecked or not visible (due to permissions), imported certificates will be in
+
+           “Awaiting Certification” status.
+
+8.  To complete the import, click "Import valid products". Once the process finishes, you’ll be redirected
+
+    to the Product Collection page where the new certificates will be visible and searchable.
+
+        •  To view the import summary again, open your Activity Feed, find the relevant entry, and
+
+           click "View Import Log."
+
+        •  To see all successfully imported certificates, click the hyperlinked product count in the
+
+           Activity Feed. This opens a filtered view of the Product Collection. From there, authorized
+
+           users can select and certify the entries if needed.
+
+Updating Data on an Existing Certificate Entry
+
+If incorrect data was provided on a certificate, in most cases a new certificate version will need to be
+
+created. However, the circumstances under which an existing certificate's data can be modified without
+
+creating a new, separate certificate entry inside the Product Registry are as follows:
+
+    1.  The certificate is in “Awaiting Certification” status.
+
+    2.  The certificate is in “Incomplete” status but does have a Version ID saved.
+
+    3.  The certificate is in “Complete” status but its 48-hour editing grace period is still active.
+
+To update an existing certificate entry with a CSV file, users need to:
+
+    •   Make sure the “Product Update?” value is set to “Y”
+
+    •   Populate the “Current Version ID” field and the “New Version ID” field (Note: these fields can be
+
+        identical to keep the previously selected Version ID, but a new Version ID can also be chosen)
+
+    •   Ensure that any existing trade parties are not marked as new (e.g., “Manufacturer Is New?”
+
+        should be set to “N” if it was previously set to “Y” for a previous upload), unless the certificate’s
+
+        trade parties are being intentionally changed as part of the update.
+
+                                                                                                               4 of 10
+eFiling User Guide for CSV Upload
+
+Creating a New Version of an Existing Certificate
+
+Regulated products must receive a new certificate of compliance whenever new testing is performed. To
+
+support this requirement, the Product Registry allows users to “stack” multiple certificates for the same
+
+product. This feature helps keep Product Collections organized and ensures related certificates are
+
+grouped together in a clear, reviewable sequence.
+
+When certificates are stored this way, the most recent version of a product’s certificate appears by
+
+default in the Product Collection view. Earlier versions are kept “behind” it and can be accessed by
+
+expanding the latest certificate entry and clicking the “View Version(s)” link in the Certificate
+
+Details section.
+
+Creating a new version of an existing certificate using CSV upload follows the same general process as
+
+updating an existing entry, but with a few key differences:
+
+•     The existing certificate must be in “Complete” status. If it is still marked
+
+      as “Incomplete” or “Awaiting Certification,” the system will treat the upload as an update to the
+
+      current certificate rather than a new version.
+
+•     Note: A new version cannot currently be created via CSV upload if the existing certificate is still
+
+      within its 48-hour editing grace period. During this time, the system will interpret the upload as
+
+      a data update, not a version change. This behavior may be updated in a future release.
+
+Trade Party Management
+
+Providing all the required trade party data for manufacturers, laboratories and points of contact
+
+significantly increases the size and complexity of the bulk upload CSV template. For that reason, a
+
+system for linking trade parties to either a GLN or an Alternate ID was developed. As a result, once the
+
+required data for a trade party has been provided within a Product Collection, only one field is needed
+
+to reference it for all subsequent uses.
+
+GLNs
+
+A Global Location Number (GLN) is a globally unique identifier for businesses provided by GS1. While a
+
+GLN is not a required field, it is a convenient way to accurately identify a specific business entity. At this
+
+point in time, GLNs provided to CPSC will not be automatically validated, but some form of automatic
+
+verification may be implemented in the future. Two different trade party entries cannot be created that
+
+share a GLN.
+
+Alternate IDs
+
+Alternate IDs can be any custom string that allows you to easily identify a trade party. They must be
+
+unique within a single Business Account (or Product Collection, depending on privacy settings). They are
+
+meant to function as convenient shorthand that links back to all of the required trade party information
+
+that is mandatory for a certificate of compliance. It is recommended that users choose an Alternate ID
+
+that clearly identifies the trade party it refers to.
+
+                                                                                                                5 of 10
+eFiling User Guide for CSV Upload
+
+Adding Trade Parties Using the Product Registry
+
+Depending on the number of trade parties you will need to manage, you may opt to provide all of the
+
+necessary trade parties your business will need within the Product Registry portal before uploading any
+
+certificate data via CSV. Taking this approach would entail the following steps:
+
+1.  An authorized user (meaning an individual with Collection Editor permissions or above) logs in to
+
+    the eFiling Product Registry.
+
+2.  Navigate to the Product Collection the trade parties are being added to and click the "Trade
+
+    Parties" button in the upper right side of the page (Note: Business Account Administrators can
+
+    simply click the "Manage" button in the Trade Parties module on their dashboard).
+
+3.  Click "Add" and provide the required data for each trade party needed for the product
+
+    certificates that need to be uploaded.
+
+4.  The GLN or Alternate ID provided for each trade party can then be used inside the CSV template
+
+    in lieu of the full name, address and contact information fields.
+
+Adding Trade Parties Using CSV Upload
+
+If you prefer to provide the necessary trade party information within the CSV template, you will need to
+
+indicate that a new trade party record is being created by putting a "Y" in the appropriate column
+
+("Manufacturer Is New?", "Lab {#} Is New?" and "POC Is New?", respectively). Once it has been indicated
+
+that a new trade party record is being created, the following requirements must be met:
+
+1.  Either a GLN or Alternate ID must be provided for that new trade party.
+
+2.  All required trade party information must be provided (check the CATAIR or the table(s) in this
+
+    document for comprehensive details on which specific fields are required).
+
+3.  Subsequent references to that trade party within the CSV must use either the GLN or Alternate
+
+    ID that was set when it was created, and the accompanying "… Is New?" fields should be set to
+
+    "N" or left blank.
+
+Adding More Than One Lab Using CSV Upload
+
+Unlike manufacturer and point of contact information, there is no limit to the number of laboratories
+
+that can be listed on a product certificate. Because of this flexibility, the lab-related columns in the CSV
+
+template may need to be modified. The CSV template file includes fields for two laboratories by default,
+
+but you can add more by inserting additional columns and updating the header labels accordingly (e.g.,
+
+“Lab 3 Name,” “Lab 3 Address 1,” etc.).
+
+Providing Testing Exclusions
+
+To provide testing exclusions via the CSV upload method, users should include a laboratory of type
+
+“NOL” and provide the relevant testing exclusion codes in the corresponding “Lab [#] Citation Codes”
+
+column. There is no ordering requirement when providing testing exclusions in this way, meaning the
+
+“NOL” lab entry containing exclusion codes can be provided before or after the other laboratory entries
+
+that contain testing citation data.
+
+                                                                                                              6 of 10
+eFiling User Guide for CSV Upload
+
+Field Details
+
+Required Fields
+
+These fields must be present in any CSV upload. If any of these column headers are missing, the upload
+
+attempt will fail. Including the column headers but leaving these values blank for any individual product
+
+entry will result in an error message being returned for that specific row.
+
+Column Header            Description                                        Accepted Values            Length
+
+                                                                                                       Limit
+
+                         Used to indicate whether the data being
+
+Product Update           provided is new, or an update to data that         Y/N                         --
+
+                         already exists within eFiling.
+
+New Version ID           The desired version identifier for a new or        Alphanumeric               19
+
+                         updated product certificate.
+
+                         The unique identifier for the product, the type
+
+Primary Product ID       of which must be specified in the next             Alphanumeric               19
+
+                         column.
+
+                                                                            GTIN / UPC / SKU / Model
+
+Primary Product ID Type  Identifies the type of the identifier used in the  Number / Serial Number /    --
+
+                         previous column.                                   Registered Number /
+
+                                                                            Alternate Identifier
+
+Certificate Type         The type of certificate being provided.            GCC / CPC                   --
+
+Product Name (Model)     The name of the product.                           Alphanumeric               250
+
+Manufacturer GLN         One of these two pieces of information must
+
+--or--                   be provided for each product entry being
+
+Manufacturer Alternate   uploaded. More details on the requirements         Alphanumeric               50
+
+ID                       for trade parties can be found in the "Trade
+
+                         Party Management" section below.
+
+Manufacture Date         The month and year the product was                 Date in format: MM/CCYY     --
+
+                         manufactured.
+
+                         A valid product certificate requires at least
+
+                         one lab entry. Additional labs can be provided
+
+                         using additional columns and incrementing
+
+                         the number value in the column header (e.g.,
+
+Lab 1 Type               Lab 2 Type, Lab 3 Type, etc.).                     ITL / LAB / NOL             --
+
+                         When using the NOL lab type code, the
+
+                         corresponding “…Citation Codes” column
+
+                         should contain testing exclusion codes, not
+
+                         citation codes.
+
+                         A valid product certificate requires at least      See Citations & Testing
+
+Lab 1 Citation Codes     one citation or testing exclusion code. If         Exclusions document        None
+
+                         providing more than one code, values must          provided by CPSC
+
+                         be separated by a semi-colon.
+
+Last Test Date           The most recent date of testing for the            Date in format:             --
+
+                         product.                                           MM/DD/CCYY
+
+                         The entity or individual who maintains             Importer / Manufacturer /
+
+Point of Contact (POC)   records of test results. Name, address and         Laboratory / Broker /       --
+
+for Test Result Records  contact information are only required if a         Other
+
+                         value of "Other" is provided.
+
+                                                                                                            7 of 10
+eFiling User Guide for CSV Upload
+
+Contingent Fields
+
+These fields are only required when certain conditions are met. These conditions are explained in the
+
+"Description" section next to each field name.
+
+Column Header      Description                                                         Accepted      Length
+
+                                                                                       Values        Limit
+
+Current Version    Required if "Product Update" value is "Y"                           Alphanumeric    19
+
+ID
+
+Manufacturer Is    If not provided, this value will default to "N". To add a           Y/N             --
+
+New?               manufacturer for the first time, "Y" is required.
+
+Manufacturer                                                                                           100
+
+Name
+
+Manufacturer                                                                                           100
+
+Address Line 1     All mandatory identifying information for the manufacturer of
+
+Manufacturer       the product—including name, full address and contact                                100
+
+Address Line 2     information—is required to be provided if "Manufacturer Is
+
+Manufacturer       New?" is submitted with a value of "Y" (for yes).
+
+Apt/Suite                                                                                              10
+
+Number             However, if a trade party entry for the manufacturer already
+
+Manufacturer       exists within the destination Product Collection, these fields can                  50
+
+City               be omitted if a GLN or Alternate ID corresponding to that entry is  Alphanumeric
+
+Manufacturer       provided in the appropriate field.                                                  100
+
+State/Province
+
+Manufacturer       If name, address or contact information is provided on a row                        50
+
+County             where the value of "Manufacturer Is New?" is left blank or set to
+
+Manufacturer       "N" (for no), that information will be ignored and the trade party                  10
+
+Zip/Postal Code    entry corresponding to the GLN or Alternate ID provided will be
+
+Manufacturer       associated with the product certificate.                                            50
+
+Phone
+
+Manufacturer                                                                                           50
+
+Email
+
+                   Required to be provided with a value of "Y" if information for a
+
+Lab {#} Is New?    laboratory of type "LAB" is being provided for the first time.      Y/N             --
+
+                   Defaults to a value of "N" if not provided. Each unique lab
+
+                   provided for a certificate must be numbered, starting at 1.
+
+Lab {#} CPSC-ID    Required if Lab {#} is of type "ITL".                               Alphanumeric    --
+
+Lab {#}
+
+Alternate ID       One of these fields is required if "Lab {#} Type" is "LAB".         Alphanumeric    50
+
+--or--
+
+Lab {#} GLN
+
+Lab {#} Name       All mandatory identifying information for a laboratory that                         100
+
+Lab {#} Address    conducted testing of a product—including name, full address                         100
+
+Line 1             and contact information—is required to be provided if "Lab {#} Is
+
+Lab {#} Address    New?" is submitted with a value of "Y" (for yes).                                   100
+
+Line 2
+
+Lab {#}            However, if a trade party entry for the laboratory already exists   Free text
+
+Apt/Suite          within the destination Product Collection, these fields can be                      10
+
+Number             omitted if a GLN or Alternate ID corresponding to that entry is
+
+Lab {#} City       provided in the appropriate field.                                                  50
+
+Lab {#}                                                                                                100
+
+State/Province     If name, address or contact information is provided on a row
+
+Lab {#} Country    where the value of "Lab {#} Is New?" is left blank or set to "N"                    50
+
+                                                                                                            8 of 10
+eFiling User Guide for CSV Upload
+
+Lab {#}          (for no), that information will be ignored and the trade party                   10
+
+Zip/Postal Code  entry corresponding to the GLN or Alternate ID provided will be
+
+Lab {#} Phone    associated with the product certificate.                                         50
+
+Lab {#} Email                                                                                     50
+
+POC Is New?      If not provided, this value will default to "N". To add a Point of               --
+
+                 Contact for Test Result Records for the first time, "Y" is required.
+
+POC Alternate                                                                                     50
+
+ID               All mandatory identifying information for a Point of Contact for
+
+POC GLN          Test Result Records—including name, full address and contact                     50
+
+POC Name         information—is required to be provided if "Point of Contact                      100
+
+POC Address      (POC) for Test Result Records" contains a value of "Other", and                  100
+
+Line 1           "POC Is New?" is submitted with a value of "Y" (for yes).
+
+POC Address                                                                                       100
+
+Line 2           However, if a trade party entry for the "Other" Point of Contact
+
+POC Apt/Suite    already exists within the destination Product Collection, these       Free text  10
+
+Number           fields can be omitted if a GLN or Alternate ID corresponding to
+
+POC City         that entry is provided in the appropriate field.                                 50
+
+POC                                                                                               100
+
+State/Province   If name, address or contact information is provided on a row
+
+POC Country      where the value of "POC Is New?" is left blank or set to "N" (for                50
+
+POC Zip/Postal   no), that information will be ignored and the trade party entry                  10
+
+Code             corresponding to the GLN or Alternate ID provided will be
+
+POC Phone        associated with the product certificate.                                         50
+
+POC Email                                                                                         50
+
+                                                                                                       9 of 10
+eFiling User Guide for CSV Upload
+
+Optional Fields
+
+These fields are always optional, but CPSC encourages users to provide as much information as possible
+
+to help facilitate efficient product identification.
+
+Column Header           Description                                      Accepted Values          Length
+
+                                                                                                  Limit
+
+                        Any of these columns can be included if the
+
+GTIN / UPC / SKU /      user chooses to provide additional product
+
+Model Number / Serial   identifiers; however, do not duplicate the
+
+Number / Registered     identifier type that was used as a product's     Alphanumeric             50
+
+Number / Alternate      mandatory Primary ID Type. For example, if
+
+Identifier              GTIN was provided as the Primary Product
+
+                        Identifier, the GTIN column should be left
+
+                        empty.
+
+Trade/Brand Name                                                         Free text                50
+
+Product/Model                                                            Free text                250
+
+Description
+
+Product/Model Color                                                      Free text                50
+
+Product/Model Style                                                      Free text                50
+
+Small Batch             The Small Batch Manufacturer Registry ID.        Alphanumeric             --
+
+Manufacturer CPSC ID    For more information, visit CPSC's website.
+
+Production Start Date                                                    Date in format:          --
+
+                                                                         MM/DD/CCYY
+
+Production End Date                                                      Date in format:          --
+
+                                                                         MM/DD/CCYY
+
+Lot Number                                                               Alphanumeric             20
+
+Lot Number Assigned By                                                   Seller / Manufacturer    --
+
+Lab {#} Test Report ID  If providing information for more than one       Alphanumeric             400
+
+Lab {#} Test URL        test report in these fields, separate the        Free text                400
+
+Lab {#} Test Report     different report details with a semi-colon.      Alphanumeric             400
+
+Access Key
+
+                        An indicator used to identify that testing data
+
+Lab {#} is Component?   is for a component part, not the finished        True / False / Yes / No  --
+
+                        product.
+
+Lab {#} Component       A description of the component the test
+
+Description             results are for, available if the “…is           Free text                250
+
+                        Component?” field is set to “True” or “Yes”.
+
+Additional Support
+
+If you have questions that are not addressed by this guide or encounter any difficulties while attempting
+
+to make use of the CSV upload feature, don't hesitate to reach out to EFilingSupport@cpsc.gov.
+
+                                                                                                        10 of 10
+

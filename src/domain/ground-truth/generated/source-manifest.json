@@ -1,0 +1,76 @@
+{
+  "files": [
+    {
+      "file": "2025-12-18_eFiling-Citation-and-Testing-Exception-Codes.xlsx",
+      "sha256": "08dcf0ed3fa96d2b42f69e5b32d60f4764c0b644990e601fc5c9adf0cbd29500",
+      "bytes": 34407
+    },
+    {
+      "file": "20260928eFilingCitationTestingExclusionDisclaimGuidance.pdf",
+      "sha256": "9a971758d88bff763102b58a317fd0fec2489f3cb60899ea99eca6a2644a7b88",
+      "bytes": 196812
+    },
+    {
+      "file": "CPSC-Guidance-and-HTS-List-for-Filing-of-Electronic-Certificates-09142026.pdf",
+      "sha256": "dab0a075f898d2f1841a5af23aca44cdbf23207cff6cad1094ea4cf4c7292591",
+      "bytes": 142654
+    },
+    {
+      "file": "CPSCGuidanceandHTSListforFilingofElectronicCertificates12282026.xlsx",
+      "sha256": "b8fcb4678305a1a75df5ecc689369ae9eabb502b9f1dc52981aad6d55b9f8069",
+      "bytes": 36344
+    },
+    {
+      "file": "User-Guide-for-CSV-Upload_V3.pdf",
+      "sha256": "9a54fd7945089816ecd0754061d147162162b0d588b6f4d68cddcd0c69778b27",
+      "bytes": 556290
+    },
+    {
+      "file": "eFiling-API-Specifications_V4.pdf",
+      "sha256": "327d4b2c337427e33287e7bed6fc04fcdbb347be26327c0503e54093fa81fa52",
+      "bytes": 670041
+    },
+    {
+      "file": "eFiling-Citation-Testing-Exclusion-Disclaim-Guidance-v3.pdf",
+      "sha256": "3aa02590917914dbd9f14830e8e576b825bd19659710bceb1cb25036b5caa1c1",
+      "bytes": 195124
+    },
+    {
+      "file": "eFilingBulkUploadTemplateExcel_v3.xlsx",
+      "sha256": "8f3659f37d9facf1b7402e5d073a7216914831e2343297b9be2e8e79034ba6b1",
+      "bytes": 13231
+    }
+  ],
+  "extractedText": [
+    {
+      "file": "extracted/eFiling-API-Specifications_V4.txt",
+      "fromPdf": "eFiling-API-Specifications_V4.pdf",
+      "pdfSha256": "327d4b2c337427e33287e7bed6fc04fcdbb347be26327c0503e54093fa81fa52",
+      "textSha256": "95f18116a0f029b3eee78db9e1df0945f04fa845ce4dc361af42da53f17c82f2"
+    },
+    {
+      "file": "extracted/User-Guide-for-CSV-Upload_V3.txt",
+      "fromPdf": "User-Guide-for-CSV-Upload_V3.pdf",
+      "pdfSha256": "9a54fd7945089816ecd0754061d147162162b0d588b6f4d68cddcd0c69778b27",
+      "textSha256": "4bc4c49aa9e1fc906f69ae95cc7920be30e33f8626bee9fa0e4150e602129d8e"
+    },
+    {
+      "file": "extracted/20260928eFilingCitationTestingExclusionDisclaimGuidance.txt",
+      "fromPdf": "20260928eFilingCitationTestingExclusionDisclaimGuidance.pdf",
+      "pdfSha256": "9a971758d88bff763102b58a317fd0fec2489f3cb60899ea99eca6a2644a7b88",
+      "textSha256": "27243beed2e9245af66b0384d94c322c7be747377d648498785b0911150a5bd3"
+    },
+    {
+      "file": "extracted/eFiling-Citation-Testing-Exclusion-Disclaim-Guidance-v3.txt",
+      "fromPdf": "eFiling-Citation-Testing-Exclusion-Disclaim-Guidance-v3.pdf",
+      "pdfSha256": "3aa02590917914dbd9f14830e8e576b825bd19659710bceb1cb25036b5caa1c1",
+      "textSha256": "4ccbf6cb4f2d4385c12b788cce834a6928aada8ed482da31dec8aa27d7c66c15"
+    },
+    {
+      "file": "extracted/CPSC-Guidance-and-HTS-List-for-Filing-of-Electronic-Certificates-09142026.txt",
+      "fromPdf": "CPSC-Guidance-and-HTS-List-for-Filing-of-Electronic-Certificates-09142026.pdf",
+      "pdfSha256": "dab0a075f898d2f1841a5af23aca44cdbf23207cff6cad1094ea4cf4c7292591",
+      "textSha256": "33a9a1ba290d5771528f8e6411fa41093f86513682e8f1b50365ccba6dcd559e"
+    }
+  ]
+}
