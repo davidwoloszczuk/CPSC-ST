@@ -93,24 +93,26 @@ export function Markdown({ source }: { source: string }) {
           return block.ordered ? <ol key={block.id}>{items}</ol> : <ul key={block.id}>{items}</ul>;
         }
         return (
-          <table key={block.id}>
-            <thead>
-              <tr>
-                {block.header.map((h) => (
-                  <th key={`${block.id}:h:${h}`}>{inline(h)}</th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {block.rows.map((row) => (
-                <tr key={`${block.id}:${row.join("|")}`}>
-                  {row.map((cell, c) => (
-                    <td key={`${block.id}:${row[0]}:${c}:${cell}`}>{inline(cell)}</td>
+          <div key={block.id} className="overflow-x-auto min-w-0">
+            <table>
+              <thead>
+                <tr>
+                  {block.header.map((h) => (
+                    <th key={`${block.id}:h:${h}`}>{inline(h)}</th>
                   ))}
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {block.rows.map((row) => (
+                  <tr key={`${block.id}:${row.join("|")}`}>
+                    {row.map((cell, c) => (
+                      <td key={`${block.id}:${row[0]}:${c}:${cell}`}>{inline(cell)}</td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         );
       })}
     </>

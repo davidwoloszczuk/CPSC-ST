@@ -41,35 +41,37 @@ export default function HandoffPage() {
           </h2>
           {h.result.ok ? (
             <>
-              <table>
-                <tbody>
-                  <tr>
-                    <th>PG14 Certifier ID</th>
-                    <td>
-                      <code className="exact">{h.result.sheet.pg14CertifierId}</code>
-                    </td>
-                  </tr>
-                  <tr>
-                    <th>PG02 PRI Product ID</th>
-                    <td>
-                      <code className="exact">{h.result.sheet.pg02PriProductId}</code>
-                    </td>
-                  </tr>
-                  <tr>
-                    <th>PG02 PRIV Version ID</th>
-                    <td>
-                      <code className="exact">{h.result.sheet.pg02PrivVersionId}</code>
-                    </td>
-                  </tr>
-                  <tr>
-                    <th>Type · FTZ · Created</th>
-                    <td>
-                      {h.result.sheet.certificateType} · {h.result.sheet.ftzFlag} ·{" "}
-                      {h.result.sheet.createdOn}
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
+              <div className="overflow-x-auto min-w-0">
+                <table>
+                  <tbody>
+                    <tr>
+                      <th>PG14 Certifier ID</th>
+                      <td>
+                        <code className="exact">{h.result.sheet.pg14CertifierId}</code>
+                      </td>
+                    </tr>
+                    <tr>
+                      <th>PG02 PRI Product ID</th>
+                      <td>
+                        <code className="exact">{h.result.sheet.pg02PriProductId}</code>
+                      </td>
+                    </tr>
+                    <tr>
+                      <th>PG02 PRIV Version ID</th>
+                      <td>
+                        <code className="exact">{h.result.sheet.pg02PrivVersionId}</code>
+                      </td>
+                    </tr>
+                    <tr>
+                      <th>Type · FTZ · Created</th>
+                      <td>
+                        {h.result.sheet.certificateType} · {h.result.sheet.ftzFlag} ·{" "}
+                        {h.result.sheet.createdOn}
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
               {h.result.issues.map((issue) => (
                 <p key={issue.message} className="alert">
                   {issue.message}

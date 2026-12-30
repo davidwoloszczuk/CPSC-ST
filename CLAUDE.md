@@ -22,3 +22,9 @@ Gate 1 `npm run gate1` · Gate 2 `npm run gate2` · Gate 3 `npm run gate3` · Ga
 
 ## When you fix a recurring bug
 Encode it as a lint rule, Zod constraint, or test in the same change.
+
+## Git workflow (after commit "fix: normalize ground-truth hashing across OSes")
+- Never push directly to `main`. Every change goes on a feature branch.
+- Spend most of the effort (~70%) on verification and regression checks. Every bug fix adds a deterministic test, lint rule, or Playwright assertion in the same change.
+- Commit and push the feature branch only after `npm run gates` exits 0 with all 6 gates PASS. Open a PR when `gh` is available.
+- Merging to `main` waits for green GitHub Actions CI.

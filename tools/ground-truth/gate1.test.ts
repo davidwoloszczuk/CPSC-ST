@@ -18,6 +18,7 @@ import {
   SOURCE_FILES,
   buildAllGenerated,
   sha256,
+  textSha256,
 } from "./extract";
 import { extractedText, normalizeForQuote } from "./quote";
 
@@ -60,10 +61,29 @@ describe("Gate 1 — ground-truth presence and integrity", () => {
       expect(sha256(fs.readFileSync(path.join(GROUND_TRUTH_DIR, entry.fromPdf)))).toBe(
         entry.pdfSha256,
       );
-      expect(sha256(fs.readFileSync(path.join(GROUND_TRUTH_DIR, entry.file)))).toBe(
+      expect(textSha256(fs.readFileSync(path.join(GROUND_TRUTH_DIR, entry.file)))).toBe(
         entry.textSha256,
       );
     }
+  });
+
+  it("extracted text is stored with LF line endings so Windows and Linux hash it the same", () => {
+    const manifest = JSON.parse(
+      fs.readFileSync(path.join(GENERATED_DIR, "source-manifest.json"), "utf8"),
+    ) as { extractedText: { file: string }[] };
+    for (const entry of manifest.extractedText) {
+      const text = fs.readFileSync(path.join(GROUND_TRUTH_DIR, entry.file), "utf8");
+      expect(text.includes("\r"), `${entry.file} contains CR; run npm run ground-truth:pdf`).toBe(
+        false,
+      );
+    }
+  });
+
+  it("text hashes ignore CRLF vs LF, so a Windows checkout cannot drift from CI", () => {
+    const lf = Buffer.from("Labs\n\ntype ITL\n", "utf8");
+    const crlf = Buffer.from("Labs\r\n\r\ntype ITL\r\n", "utf8");
+    expect(textSha256(crlf)).toBe(textSha256(lf));
+    expect(textSha256(Buffer.from("Labs\ntype LAB\n"))).not.toBe(textSha256(lf));
   });
 });
 

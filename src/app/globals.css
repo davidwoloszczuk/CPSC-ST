@@ -118,6 +118,7 @@ table {
 
 th,
 td {
+  overflow-wrap: break-word;
   text-align: left;
   vertical-align: top;
   padding: 8px 10px;
@@ -136,7 +137,8 @@ code,
 }
 
 .exact {
-  white-space: pre;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
   background: #f1f5f9;
   padding: 1px 4px;
   border-radius: 4px;
@@ -213,4 +215,25 @@ button:disabled {
 
 output.alert {
   display: block;
+}
+
+.overflow-x-auto {
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+.min-w-0 {
+  min-width: 0;
+}
+
+.break-words {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.notice {
+  display: block;
+  white-space: normal;
+  margin-top: 4px;
+  max-width: 32ch;
 }

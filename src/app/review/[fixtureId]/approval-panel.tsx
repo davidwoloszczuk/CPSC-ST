@@ -47,56 +47,58 @@ export function ApprovalPanel({ fixtureId, skuIndex, sku, fields }: Props) {
         they came from; importer-entered values have no source in the report and need your
         confirmation.
       </p>
-      <table>
-        <thead>
-          <tr>
-            <th>Approve</th>
-            <th>Field</th>
-            <th>Value</th>
-            <th>Source (PDF page and verbatim quote)</th>
-          </tr>
-        </thead>
-        <tbody>
-          {fields.map((f) => {
-            const isApproved = approved.has(f.path);
-            return (
-              <tr key={f.path} className={isApproved ? "row-approved" : undefined}>
-                <td>
-                  <input
-                    type="checkbox"
-                    aria-label={`Approve ${f.label}`}
-                    checked={isApproved}
-                    disabled={!hydrated}
-                    onChange={() => toggle(f.path)}
-                  />
-                </td>
-                <td>
-                  {f.label}
-                  <div className="muted mono">{f.path}</div>
-                </td>
-                <td>
-                  <code className="exact">{f.value === "" ? "(empty)" : f.value}</code>
-                  {f.issues.map((issue) => (
-                    <div key={issue} className="status status-warn">
-                      {issue}
-                    </div>
-                  ))}
-                </td>
-                <td>
-                  {f.provenance.kind === "EXTRACTED" ? (
-                    <>
-                      <span className="status status-info">Page {f.provenance.page}</span>{" "}
-                      <span className="quote">“{f.provenance.quote}”</span>
-                    </>
-                  ) : (
-                    <span className="status status-warn">Importer entered (demo value)</span>
-                  )}
-                </td>
-              </tr>
-            );
-          })}
-        </tbody>
-      </table>
+      <div className="overflow-x-auto min-w-0">
+        <table>
+          <thead>
+            <tr>
+              <th>Approve</th>
+              <th>Field</th>
+              <th>Value</th>
+              <th>Source (PDF page and verbatim quote)</th>
+            </tr>
+          </thead>
+          <tbody>
+            {fields.map((f) => {
+              const isApproved = approved.has(f.path);
+              return (
+                <tr key={f.path} className={isApproved ? "row-approved" : undefined}>
+                  <td>
+                    <input
+                      type="checkbox"
+                      aria-label={`Approve ${f.label}`}
+                      checked={isApproved}
+                      disabled={!hydrated}
+                      onChange={() => toggle(f.path)}
+                    />
+                  </td>
+                  <td>
+                    {f.label}
+                    <div className="muted mono">{f.path}</div>
+                  </td>
+                  <td className="break-words">
+                    <code className="exact">{f.value === "" ? "(empty)" : f.value}</code>
+                    {f.issues.map((issue) => (
+                      <div key={issue} className="status status-warn">
+                        {issue}
+                      </div>
+                    ))}
+                  </td>
+                  <td className="break-words">
+                    {f.provenance.kind === "EXTRACTED" ? (
+                      <>
+                        <span className="status status-info">Page {f.provenance.page}</span>{" "}
+                        <span className="quote">“{f.provenance.quote}”</span>
+                      </>
+                    ) : (
+                      <span className="status status-warn">Importer entered (demo value)</span>
+                    )}
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
       <div className="actions">
         <button type="button" onClick={exportCsv} disabled={!hydrated || remaining > 0 || pending}>
           Sign off and export CSV V3

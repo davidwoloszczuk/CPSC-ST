@@ -11,3 +11,6 @@ test-results/
 .DS_Store
 
 .vs/
+
+# TypeScript incremental build cache
+tsconfig.tsbuildinfo

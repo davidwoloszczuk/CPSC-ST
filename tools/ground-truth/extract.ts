@@ -29,6 +29,14 @@ export function sha256(buffer: Buffer): string {
   return createHash("sha256").update(buffer).digest("hex");
 }
 
+export function normalizeLineEndings(text: string): string {
+  return text.replace(/\r\n?/g, "\n");
+}
+
+export function textSha256(buffer: Buffer): string {
+  return sha256(Buffer.from(normalizeLineEndings(buffer.toString("utf8")), "utf8"));
+}
+
 function readSource(file: string): Buffer {
   const full = path.join(GROUND_TRUTH_DIR, file);
   if (!fs.existsSync(full)) {
@@ -218,7 +226,7 @@ export function buildSourceManifest(): SourceManifest {
       file: `extracted/${txt}`,
       fromPdf: pdf,
       pdfSha256: sha256(readSource(pdf)),
-      textSha256: sha256(fs.readFileSync(txtPath)),
+      textSha256: textSha256(fs.readFileSync(txtPath)),
     };
   });
   return { files, extractedText };

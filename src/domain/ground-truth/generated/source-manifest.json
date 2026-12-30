@@ -46,31 +46,31 @@
       "file": "extracted/eFiling-API-Specifications_V4.txt",
       "fromPdf": "eFiling-API-Specifications_V4.pdf",
       "pdfSha256": "327d4b2c337427e33287e7bed6fc04fcdbb347be26327c0503e54093fa81fa52",
-      "textSha256": "95f18116a0f029b3eee78db9e1df0945f04fa845ce4dc361af42da53f17c82f2"
+      "textSha256": "a7d1c528a411a7b79b0ab5435448b4aec39bd78d8fe500ee1cdb00e7b96b7c20"
     },
     {
       "file": "extracted/User-Guide-for-CSV-Upload_V3.txt",
       "fromPdf": "User-Guide-for-CSV-Upload_V3.pdf",
       "pdfSha256": "9a54fd7945089816ecd0754061d147162162b0d588b6f4d68cddcd0c69778b27",
-      "textSha256": "4bc4c49aa9e1fc906f69ae95cc7920be30e33f8626bee9fa0e4150e602129d8e"
+      "textSha256": "2089d13499de7bfc12d83caf349f12c18790e75c10da05cd16f754d790f35f66"
     },
     {
       "file": "extracted/20260928eFilingCitationTestingExclusionDisclaimGuidance.txt",
       "fromPdf": "20260928eFilingCitationTestingExclusionDisclaimGuidance.pdf",
       "pdfSha256": "9a971758d88bff763102b58a317fd0fec2489f3cb60899ea99eca6a2644a7b88",
-      "textSha256": "27243beed2e9245af66b0384d94c322c7be747377d648498785b0911150a5bd3"
+      "textSha256": "14daaa6c3dac8ce0144227619083ec640e6e2d7509847bcde4efda4c72d0479a"
     },
     {
       "file": "extracted/eFiling-Citation-Testing-Exclusion-Disclaim-Guidance-v3.txt",
       "fromPdf": "eFiling-Citation-Testing-Exclusion-Disclaim-Guidance-v3.pdf",
       "pdfSha256": "3aa02590917914dbd9f14830e8e576b825bd19659710bceb1cb25036b5caa1c1",
-      "textSha256": "4ccbf6cb4f2d4385c12b788cce834a6928aada8ed482da31dec8aa27d7c66c15"
+      "textSha256": "c28218681fd0ab920dd2332f8178caafef2acd3a712b104d7ec8aecd03b030ff"
     },
     {
       "file": "extracted/CPSC-Guidance-and-HTS-List-for-Filing-of-Electronic-Certificates-09142026.txt",
       "fromPdf": "CPSC-Guidance-and-HTS-List-for-Filing-of-Electronic-Certificates-09142026.pdf",
       "pdfSha256": "dab0a075f898d2f1841a5af23aca44cdbf23207cff6cad1094ea4cf4c7292591",
-      "textSha256": "33a9a1ba290d5771528f8e6411fa41093f86513682e8f1b50365ccba6dcd559e"
+      "textSha256": "6deb587285ce659b6024f917c4e1f22a31762c0d1b3307ec8f194db3963169cd"
     }
   ]
 }

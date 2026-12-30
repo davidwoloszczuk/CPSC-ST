@@ -63,40 +63,42 @@ export default async function ReviewPage({ params, searchParams }: Props) {
         <h2 id="hazards-heading">
           Hazards ({page.review.hazards.length + skuReview.labIssues.length})
         </h2>
-        <table>
-          <thead>
-            <tr>
-              <th>Severity</th>
-              <th>Finding</th>
-              <th>Source</th>
-            </tr>
-          </thead>
-          <tbody>
-            {page.review.hazards.map((h) => (
-              <tr key={`${h.code}:${h.page}:${h.message}`}>
-                <td>
-                  <span className={SEVERITY_CLASS[h.severity]}>{h.severity}</span>
-                  <div className="muted mono">{h.code}</div>
-                </td>
-                <td>{h.message}</td>
-                <td>
-                  {h.page !== null && <span className="status status-info">Page {h.page}</span>}{" "}
-                  {h.quote && <span className="quote">“{h.quote}”</span>}
-                </td>
+        <div className="overflow-x-auto min-w-0">
+          <table>
+            <thead>
+              <tr>
+                <th>Severity</th>
+                <th>Finding</th>
+                <th>Source</th>
               </tr>
-            ))}
-            {skuReview.labIssues.map((issue) => (
-              <tr key={`lab:${issue.code}:${issue.message}`}>
-                <td>
-                  <span className={SEVERITY_CLASS[issue.severity]}>{issue.severity}</span>
-                  <div className="muted mono">{issue.code}</div>
-                </td>
-                <td>{issue.message}</td>
-                <td className="muted">Lab Search snapshot</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {page.review.hazards.map((h) => (
+                <tr key={`${h.code}:${h.page}:${h.message}`}>
+                  <td>
+                    <span className={SEVERITY_CLASS[h.severity]}>{h.severity}</span>
+                    <div className="muted mono">{h.code}</div>
+                  </td>
+                  <td>{h.message}</td>
+                  <td className="break-words">
+                    {h.page !== null && <span className="status status-info">Page {h.page}</span>}{" "}
+                    {h.quote && <span className="quote">“{h.quote}”</span>}
+                  </td>
+                </tr>
+              ))}
+              {skuReview.labIssues.map((issue) => (
+                <tr key={`lab:${issue.code}:${issue.message}`}>
+                  <td>
+                    <span className={SEVERITY_CLASS[issue.severity]}>{issue.severity}</span>
+                    <div className="muted mono">{issue.code}</div>
+                  </td>
+                  <td>{issue.message}</td>
+                  <td className="muted">Lab Search snapshot</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </section>
 
       <section className="card" aria-labelledby="citations-heading">
@@ -104,39 +106,41 @@ export default async function ReviewPage({ params, searchParams }: Props) {
         <p className="muted">
           Only rows the report marks as a verified pass can propose a citation code.
         </p>
-        <table>
-          <thead>
-            <tr>
-              <th>Code</th>
-              <th>Resolution</th>
-              <th>Report text</th>
-              <th>Source</th>
-            </tr>
-          </thead>
-          <tbody>
-            {skuReview.citations.map((c) => (
-              <tr key={`${c.code ?? c.resolution}:${c.sourceText}`}>
-                <td>
-                  <code>{c.code ?? "none"}</code>{" "}
-                  {c.proposed ? (
-                    <span className="status status-ok">Proposed</span>
-                  ) : (
-                    <span className="status status-info">Not proposed</span>
-                  )}
-                </td>
-                <td>
-                  {c.resolution}
-                  <div className="muted">{c.note}</div>
-                </td>
-                <td>{c.sourceText}</td>
-                <td>
-                  <span className="status status-info">Page {c.page}</span>{" "}
-                  <span className="quote">“{c.quote}”</span>
-                </td>
+        <div className="overflow-x-auto min-w-0">
+          <table>
+            <thead>
+              <tr>
+                <th>Code</th>
+                <th>Resolution</th>
+                <th>Report text</th>
+                <th>Source</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {skuReview.citations.map((c) => (
+                <tr key={`${c.code ?? c.resolution}:${c.sourceText}`}>
+                  <td>
+                    <code>{c.code ?? "none"}</code>{" "}
+                    {c.proposed ? (
+                      <span className="status status-ok">Proposed</span>
+                    ) : (
+                      <span className="status status-info">Not proposed</span>
+                    )}
+                  </td>
+                  <td>
+                    {c.resolution}
+                    <div className="muted">{c.note}</div>
+                  </td>
+                  <td>{c.sourceText}</td>
+                  <td>
+                    <span className="status status-info">Page {c.page}</span>{" "}
+                    <span className="quote">“{c.quote}”</span>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </section>
 
       <ApprovalPanel
