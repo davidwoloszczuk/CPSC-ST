@@ -6,8 +6,28 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-const ISOLATED = new Set(["domain", "extraction", "integrations/cpsc", "app"]);
+const ISOLATED = new Set([
+  "domain",
+  "extraction",
+  "integrations/cpsc",
+  "integrations/supabase",
+  "integrations/anthropic",
+  "app",
+]);
+const INNER_LAYERS = new Set([
+  "domain",
+  "extraction",
+  "integrations/cpsc",
+  "integrations/supabase",
+  "integrations/anthropic",
+]);
 const CPSC_HOST = "https://efiling.saferproducts.gov";
+const ANTHROPIC_HOST = "https://api.anthropic.com";
+const VENDOR_SDKS = [
+  { prefix: "@supabase/", layer: "integrations/supabase" },
+  { prefix: "@anthropic-ai/", layer: "integrations/anthropic" },
+];
+const MIDDLEWARE_ALLOWED_IMPORTS = new Set(["next/server", "@/integrations/supabase"]);
 
 const CODE_EXTENSIONS = new Set([".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs"]);
 
@@ -98,6 +118,8 @@ export function runBoundaryChecks(ROOT) {
     { name: "domain", dir: path.join(SRC, "domain") },
     { name: "extraction", dir: path.join(SRC, "extraction") },
     { name: "integrations/cpsc", dir: path.join(SRC, "integrations", "cpsc") },
+    { name: "integrations/supabase", dir: path.join(SRC, "integrations", "supabase") },
+    { name: "integrations/anthropic", dir: path.join(SRC, "integrations", "anthropic") },
     { name: "app", dir: path.join(SRC, "app") },
     { name: "composition", dir: path.join(SRC, "composition") },
   ];
@@ -117,6 +139,21 @@ export function runBoundaryChecks(ROOT) {
       const line = lineOf(content, match.index ?? 0);
       const targetPath = resolveImportTarget(SRC, file, specifier);
 
+      for (const sdk of VENDOR_SDKS) {
+        if (specifier.startsWith(sdk.prefix) && layerName !== sdk.layer) {
+          violations.push(
+            `[VENDOR-SDK-ISOLATION] ${relFile}:${line} imports "${specifier}". Root-cause fix: ${sdk.prefix}* may only be imported inside src/${sdk.layer}; expose a plain function or DTO from src/${sdk.layer}/index.ts and wire it through src/composition.`,
+          );
+        }
+      }
+      if (relFile.split(path.sep).join("/") === "src/middleware.ts") {
+        if (!MIDDLEWARE_ALLOWED_IMPORTS.has(specifier)) {
+          violations.push(
+            `[EDGE-MIDDLEWARE] ${relFile}:${line} imports "${specifier}". Root-cause fix: middleware runs on the edge runtime and only refreshes the Supabase session; import only "next/server" and "@/integrations/supabase", and enforce vault access in Server Components via src/composition.`,
+          );
+        }
+      }
+
       if (layerName === "domain" && !isTest(file) && DOMAIN_FORBIDDEN_IMPORTS.test(specifier)) {
         violations.push(
           `[DOMAIN-PURITY] ${relFile}:${line} imports "${specifier}". Root-cause fix: src/domain is pure deterministic logic (no React, network, filesystem, or PDF I/O). Move I/O into src/extraction, src/integrations/cpsc, or src/composition and pass plain data in.`,
@@ -128,15 +165,11 @@ export function runBoundaryChecks(ROOT) {
 
       if (ISOLATED.has(layer.name) && ISOLATED.has(target.name)) {
         violations.push(
-          `[BOUNDARY] ${relFile}:${line} imports "${specifier}" (${layer.name} -> ${target.name}). Root-cause fix: keep src/domain, src/extraction, src/integrations/cpsc, and src/app isolated; route the call through src/composition, which converts between plain serializable DTOs.`,
+          `[BOUNDARY] ${relFile}:${line} imports "${specifier}" (${layer.name} -> ${target.name}). Root-cause fix: keep src/domain, src/extraction, src/integrations/*, and src/app isolated; route the call through src/composition, which converts between plain serializable DTOs.`,
         );
         continue;
       }
-      if (
-        layer.name === "domain" ||
-        layer.name === "extraction" ||
-        layer.name === "integrations/cpsc"
-      ) {
+      if (INNER_LAYERS.has(layer.name)) {
         violations.push(
           `[BOUNDARY] ${relFile}:${line} imports "${specifier}" (${layer.name} -> ${target.name}). Root-cause fix: inner layers never depend on src/composition; invert the dependency by accepting the data as a parameter.`,
         );
@@ -177,6 +210,27 @@ export function runBoundaryChecks(ROOT) {
             `[CPSC-HOST-ONLY] ${relFile}:${lineOf(content, match.index ?? 0)} references "${match[0]}". Root-cause fix: src/integrations/cpsc talks only to ${CPSC_HOST} (CPSC Product Registry API V4); CBP/ACE hosts are out of scope under 19 U.S.C. 1641 and CBP HQ Ruling H350722.`,
           );
         }
+      }
+    }
+
+    if (layerName === "integrations/anthropic" && !isTest(file)) {
+      for (const match of content.matchAll(/https?:\/\/[^\s"'`]+/g)) {
+        if (!match[0].startsWith(ANTHROPIC_HOST)) {
+          violations.push(
+            `[ANTHROPIC-HOST-ONLY] ${relFile}:${lineOf(content, match.index ?? 0)} references "${match[0]}". Root-cause fix: src/integrations/anthropic sends report text only to ${ANTHROPIC_HOST} through the official SDK; never post lab reports to other hosts.`,
+          );
+        }
+      }
+    }
+
+    if (
+      (layerName === "integrations/supabase" || layerName === "integrations/anthropic") &&
+      !isTest(file)
+    ) {
+      for (const match of code.matchAll(/\bprocess\.env\b/g)) {
+        violations.push(
+          `[INTEGRATION-NO-ENV] ${relFile}:${lineOf(content, match.index ?? 0)} reads process.env. Root-cause fix: integration adapters take configuration as parameters; src/composition reads the environment once (resolveAppMode) so missing keys fall back to demo mode in one place.`,
+        );
       }
     }
 

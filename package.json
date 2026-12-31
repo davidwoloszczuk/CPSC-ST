@@ -4,7 +4,7 @@
   "private": true,
   "description": "Importer-owned China-to-US CPSC eFiling (16 CFR Part 1110) and TIC data-prep starter workspace.",
   "engines": {
-    "node": ">=18.18.0"
+    "node": ">=22.0.0"
   },
   "scripts": {
     "dev": "next dev",
@@ -25,18 +25,21 @@
     "ground-truth:pdf": "tsx tools/ground-truth/pdf-extract.ts",
     "gate1": "node scripts/run-gate.mjs \"Gate 1 (lookup & schema)\" \"npm run ground-truth:check\" \"vitest run tools/ground-truth\"",
     "gate2": "node scripts/run-gate.mjs \"Gate 2 (CSV hygiene property proof)\" \"vitest run src/domain/csv-v3.property.test.ts src/domain/csv-v3.test.ts src/domain/text-hygiene.test.ts src/domain/certificate.test.ts\"",
-    "gate3": "node scripts/run-gate.mjs \"Gate 3 (TIC PDF fixtures & handoff)\" \"vitest run src/composition src/extraction src/domain/broker-handoff.test.ts src/domain/lab-accreditation.test.ts\"",
-    "gate5": "node scripts/run-gate.mjs \"Gate 5 (CPSC API V4 contract)\" \"vitest run src/integrations/cpsc tools/ground-truth/gate1-api.test.ts\"",
+    "gate3": "node scripts/run-gate.mjs \"Gate 3 (TIC PDF fixtures, upload guard & handoff)\" \"vitest run src/composition src/extraction src/domain/broker-handoff.test.ts src/domain/lab-accreditation.test.ts src/domain/pdf-upload.test.ts\"",
+    "gate5": "node scripts/run-gate.mjs \"Gate 5 (integration contracts: CPSC API V4, Supabase vault RLS, Anthropic)\" \"vitest run src/integrations tools/ground-truth/gate1-api.test.ts tools/supabase\"",
     "gate6": "node scripts/run-gate.mjs \"Gate 6 (runtime & cleanliness)\" \"tsc --noEmit\" \"npm run lint\" \"vitest run\" \"playwright test\"",
     "gates": "npm run gate1 && npm run gate2 && npm run gate3 && npm run gate4 && npm run gate5 && npm run gate6"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.121.0",
     "next": "14.2.35",
     "pdf-lib": "^1.17.1",
     "react": "18.3.1",
     "react-dom": "18.3.1",
     "unpdf": "^0.12.1",
-    "zod": "3.23.8"
+    "zod": "3.25.76"
   },
   "devDependencies": {
     "@biomejs/biome": "1.9.4",

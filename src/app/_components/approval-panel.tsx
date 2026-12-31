@@ -1,8 +1,7 @@
 "use client";
 
-import type { DraftField, ReviewedCsvResult } from "@/composition";
+import type { DraftField } from "@/composition";
 import { useState, useSyncExternalStore, useTransition } from "react";
-import { exportCsvAction } from "./actions";
 
 const subscribeNever = () => () => {};
 
@@ -14,11 +13,26 @@ function useHydrated(): boolean {
   );
 }
 
-type Props = { fixtureId: string; skuIndex: number; sku: string; fields: DraftField[] };
+export type ExportRequest = {
+  approvedPaths: string[];
+  importerValues: Record<string, string>;
+};
 
-export function ApprovalPanel({ fixtureId, skuIndex, sku, fields }: Props) {
+export type ExportResult =
+  | { ok: true; csv: string; filename: string; warnings: string[] }
+  | { ok: false; problems: string[] };
+
+type Props = {
+  sku: string;
+  fields: DraftField[];
+  onExport: (request: ExportRequest) => Promise<ExportResult>;
+  importerEditable: boolean;
+};
+
+export function ApprovalPanel({ sku, fields, onExport, importerEditable }: Props) {
   const [approved, setApproved] = useState<ReadonlySet<string>>(new Set());
-  const [result, setResult] = useState<ReviewedCsvResult | null>(null);
+  const [importerValues, setImporterValues] = useState<Readonly<Record<string, string>>>({});
+  const [result, setResult] = useState<ExportResult | null>(null);
   const [pending, startTransition] = useTransition();
   const hydrated = useHydrated();
   const remaining = fields.length - approved.size;
@@ -33,9 +47,22 @@ export function ApprovalPanel({ fixtureId, skuIndex, sku, fields }: Props) {
     });
   };
 
+  const edit = (path: string, value: string) => {
+    setResult(null);
+    setImporterValues((current) => ({ ...current, [path]: value }));
+    setApproved((current) => {
+      if (!current.has(path)) return current;
+      const next = new Set(current);
+      next.delete(path);
+      return next;
+    });
+  };
+
   const exportCsv = () => {
     startTransition(async () => {
-      setResult(await exportCsvAction({ fixtureId, skuIndex, approvedPaths: [...approved] }));
+      setResult(
+        await onExport({ approvedPaths: [...approved], importerValues: { ...importerValues } }),
+      );
     });
   };
 
@@ -44,8 +71,8 @@ export function ApprovalPanel({ fixtureId, skuIndex, sku, fields }: Props) {
       <h2 id="fields-heading">Certificate fields for {sku}</h2>
       <p className="muted">
         Approve every field before export. Extracted values show the PDF page and the exact quote
-        they came from; importer-entered values have no source in the report and need your
-        confirmation.
+        they came from and cannot be edited here; importer-entered values have no source in the
+        report and need your confirmation.
       </p>
       <div className="overflow-x-auto min-w-0">
         <table>
@@ -60,6 +87,8 @@ export function ApprovalPanel({ fixtureId, skuIndex, sku, fields }: Props) {
           <tbody>
             {fields.map((f) => {
               const isApproved = approved.has(f.path);
+              const editable = importerEditable && f.provenance.kind === "IMPORTER_ENTERED";
+              const value = importerValues[f.path] ?? f.value;
               return (
                 <tr key={f.path} className={isApproved ? "row-approved" : undefined}>
                   <td>
@@ -76,7 +105,19 @@ export function ApprovalPanel({ fixtureId, skuIndex, sku, fields }: Props) {
                     <div className="muted mono">{f.path}</div>
                   </td>
                   <td className="break-words">
-                    <code className="exact">{f.value === "" ? "(empty)" : f.value}</code>
+                    {editable ? (
+                      <input
+                        type="text"
+                        className="field-input"
+                        aria-label={`Value for ${f.label}`}
+                        value={value}
+                        maxLength={5000}
+                        disabled={!hydrated}
+                        onChange={(event) => edit(f.path, event.target.value)}
+                      />
+                    ) : (
+                      <code className="exact">{f.value === "" ? "(empty)" : f.value}</code>
+                    )}
                     {f.issues.map((issue) => (
                       <div key={issue} className="status status-warn">
                         {issue}
@@ -87,10 +128,15 @@ export function ApprovalPanel({ fixtureId, skuIndex, sku, fields }: Props) {
                     {f.provenance.kind === "EXTRACTED" ? (
                       <>
                         <span className="status status-info">Page {f.provenance.page}</span>{" "}
+                        {f.provenance.origin === "LLM" && (
+                          <span className="status status-warn">AI suggestion, quote verified</span>
+                        )}{" "}
                         <span className="quote">“{f.provenance.quote}”</span>
                       </>
                     ) : (
-                      <span className="status status-warn">Importer entered (demo value)</span>
+                      <span className="status status-warn">
+                        {importerEditable ? "Importer entered" : "Importer entered (demo value)"}
+                      </span>
                     )}
                   </td>
                 </tr>

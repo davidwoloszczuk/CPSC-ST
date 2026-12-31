@@ -28,6 +28,7 @@ export type ReviewDraft = {
   sku: string;
   draft: CertificateUnderReview;
   fields: DraftField[];
+  importerValueProblems: ImporterValueProblem[];
 };
 
 const REVIEW_PATH_TO_RECORD_PATH: Readonly<Record<string, string>> = {
@@ -60,7 +61,37 @@ function primaryIdType(value: string): PrimaryProductIdType {
   return parsed.success ? parsed.data : "Model Number";
 }
 
-function recordFor(review: TicReview, sku: SkuReview): CertificateRecord {
+export type ImporterDefaults = "demo" | "blank";
+
+export type DraftOptions = {
+  importerDefaults?: ImporterDefaults;
+  importerValues?: Readonly<Record<string, string>>;
+};
+
+const DEMO_MANUFACTURER = {
+  alternateId: "DEMO-MFR-001",
+  addressLine1: "Importer must confirm factory address",
+  city: "Dongguan",
+  country: "China",
+  phone: "+86 769 0000 0000",
+  email: "factory-contact@example.com",
+} as const;
+
+const BLANK_MANUFACTURER = {
+  alternateId: "",
+  addressLine1: "",
+  city: "",
+  country: "",
+  phone: "",
+  email: "",
+} as const;
+
+function recordFor(
+  review: TicReview,
+  sku: SkuReview,
+  defaults: ImporterDefaults,
+): CertificateRecord {
+  const m = defaults === "demo" ? DEMO_MANUFACTURER : BLANK_MANUFACTURER;
   const f = sku.fields;
   const lastTest = fieldValue(f, "lastTestDate");
   const skuValue = fieldValue(f, "additionalIdentifiers.SKU");
@@ -77,15 +108,15 @@ function recordFor(review: TicReview, sku: SkuReview): CertificateRecord {
     productName: fieldValue(f, "productName"),
     ...(color ? { color } : {}),
     manufacturer: {
-      alternateId: "DEMO-MFR-001",
+      alternateId: m.alternateId,
       isNew: true,
       details: {
         name: fieldValue(f, "manufacturer.name"),
-        addressLine1: "Importer must confirm factory address",
-        city: "Dongguan",
-        country: "China",
-        phone: "+86 769 0000 0000",
-        email: "factory-contact@example.com",
+        addressLine1: m.addressLine1,
+        city: m.city,
+        country: m.country,
+        phone: m.phone,
+        email: m.email,
       },
     },
     manufactureMonth: lastTest ? lastTest.slice(0, 7) : "",
@@ -115,10 +146,57 @@ function valueAtPath(record: CertificateRecord, path: string): string {
   return String(cursor);
 }
 
-export function buildReviewDraft(review: TicReview, skuIndex: number): ReviewDraft | null {
+export type ImporterValueProblem = { path: string; message: string };
+
+function setAtPath(record: CertificateRecord, path: string, raw: string): CertificateRecord {
+  const clone = structuredClone(record) as unknown as Record<string, unknown>;
+  const keys = path.split(".");
+  let cursor: Record<string, unknown> = clone;
+  for (const key of keys.slice(0, -1)) cursor = cursor[key] as Record<string, unknown>;
+  const last = keys[keys.length - 1] ?? "";
+  const current = cursor[last];
+  cursor[last] =
+    typeof current === "boolean"
+      ? raw.trim().toLowerCase() === "true"
+      : raw.trim() === "" && current === null
+        ? null
+        : raw;
+  return clone as unknown as CertificateRecord;
+}
+
+export function applyImporterValues(
+  record: CertificateRecord,
+  provenanceByPath: Readonly<Record<string, FieldProvenance>>,
+  values: Readonly<Record<string, string>>,
+): { record: CertificateRecord; problems: ImporterValueProblem[] } {
+  const known = new Set(listFieldPaths(record));
+  const problems: ImporterValueProblem[] = [];
+  let next = record;
+  for (const [path, value] of Object.entries(values)) {
+    if (!known.has(path)) {
+      problems.push({ path, message: `Unknown field: ${path}` });
+      continue;
+    }
+    if (provenanceByPath[path]?.kind === "EXTRACTED") {
+      problems.push({
+        path,
+        message: `${path} comes from the report with a page and quote; it cannot be edited here.`,
+      });
+      continue;
+    }
+    next = setAtPath(next, path, value);
+  }
+  return { record: next, problems };
+}
+
+export function buildReviewDraft(
+  review: TicReview,
+  skuIndex: number,
+  options: DraftOptions = {},
+): ReviewDraft | null {
   const sku = review.skuReviews[skuIndex];
   if (!sku) return null;
-  const record = recordFor(review, sku);
+  const baseRecord = recordFor(review, sku, options.importerDefaults ?? "demo");
   const provenanceByPath: Record<string, FieldProvenance> = {};
   const labelByPath: Record<string, string> = { ...IMPORTER_DEMO_LABELS };
   const issuesByPath: Record<string, string[]> = {};
@@ -141,6 +219,10 @@ export function buildReviewDraft(review: TicReview, skuIndex: number): ReviewDra
         origin: "RULE",
       };
     });
+  const applied = applyImporterValues(baseRecord, provenanceByPath, options.importerValues ?? {});
+  const record = applied.record;
+  for (const problem of applied.problems)
+    issuesByPath[problem.path] = [...(issuesByPath[problem.path] ?? []), problem.message];
   const draftId = `${review.documentId}#${skuIndex}`;
   const draft = startReview(draftId, record, provenanceByPath);
   const fields = listFieldPaths(record).map((path) => ({
@@ -150,7 +232,7 @@ export function buildReviewDraft(review: TicReview, skuIndex: number): ReviewDra
     provenance: provenanceByPath[path] ?? ({ kind: "IMPORTER_ENTERED" } as const),
     issues: issuesByPath[path] ?? [],
   }));
-  return { draftId, sku: sku.sku, draft, fields };
+  return { draftId, sku: sku.sku, draft, fields, importerValueProblems: applied.problems };
 }
 
 export type CsvExportOutcome =
@@ -182,6 +264,8 @@ export function signOffDraft(
   approvedPaths: readonly string[],
   importer: { userId: string; at: string },
 ): { ok: true; certificate: SignedOffCertificate } | { ok: false; problems: string[] } {
+  if (reviewDraft.importerValueProblems.length > 0)
+    return { ok: false, problems: reviewDraft.importerValueProblems.map((p) => p.message) };
   const known = new Set(reviewDraft.fields.map((f) => f.path));
   const unknown = approvedPaths.filter((p) => !known.has(p));
   if (unknown.length > 0) return { ok: false, problems: unknown.map((p) => `Unknown field: ${p}`) };

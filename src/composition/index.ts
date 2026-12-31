@@ -34,3 +34,37 @@ export {
   type FieldProvenance,
   type HandoffIssue,
 } from "@/domain";
+export {
+  currentAppMode,
+  llmSourceFromEnv,
+  resolveAppMode,
+  safeNextPath,
+  type AppMode,
+} from "./app-mode";
+export { applyImporterValues, type ImporterValueProblem } from "./draft";
+export { DEMO_TENANT_ID, createMemoryVaultStore, demoVaultStore } from "./memory-store";
+export {
+  parseStoredReview,
+  processPdfUpload,
+  type UploadOutcome,
+  type UploadRejectionCode,
+} from "./upload-flow";
+export {
+  LIVE_VAULT_PREFIXES,
+  completeMagicLink,
+  createWorkspace,
+  decideVaultAccess,
+  exportUploadedDraft,
+  isLiveVaultPath,
+  loadUploadedDraft,
+  openVaultSession,
+  requestMagicLink,
+  signOutOfVault,
+  uploadPdfForSession,
+  type UploadedDraftPage,
+  type UploadedExportResult,
+  type VaultAccess,
+  type VaultSession,
+} from "./vault-runtime";
+export { MAX_PDF_UPLOAD_BYTES } from "@/domain";
+export type { CookieAdapter, CookieToSet, ImporterIdentity } from "@/integrations/supabase";

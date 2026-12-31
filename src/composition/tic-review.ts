@@ -174,7 +174,16 @@ export async function buildTicReview(
   bytes: Uint8Array,
   options: ReviewOptions,
 ): Promise<TicReview> {
-  const pages = await loadPdfLayout(bytes);
+  return buildTicReviewFromPages(documentId, await loadPdfLayout(bytes), options);
+}
+
+export type LoadedPages = Awaited<ReturnType<typeof loadPdfLayout>>;
+
+export function buildTicReviewFromPages(
+  documentId: string,
+  pages: LoadedPages,
+  options: ReviewOptions,
+): TicReview {
   const extraction = parseTicReport(documentId, pages);
   const testDate = lastTestDate(extraction);
   const reportId =
