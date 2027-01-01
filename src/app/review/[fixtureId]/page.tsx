@@ -1,17 +1,13 @@
 import { DEMO_FIXTURES, loadFixtureReview } from "@/composition";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ApprovalPanel } from "./approval-panel";
+import { ApprovalPanel } from "../../_components/approval-panel";
+import { HazardsTable } from "../../_components/hazards-table";
+import { exportCsvAction } from "./actions";
 
 export const dynamic = "force-dynamic";
 
 type Props = { params: { fixtureId: string }; searchParams: { sku?: string } };
-
-const SEVERITY_CLASS = {
-  BLOCKER: "status status-block",
-  WARNING: "status status-warn",
-  INFO: "status status-info",
-} as const;
 
 export default async function ReviewPage({ params, searchParams }: Props) {
   const page = await loadFixtureReview(params.fixtureId, new Date().toISOString().slice(0, 10));
@@ -59,47 +55,7 @@ export default async function ReviewPage({ params, searchParams }: Props) {
         </section>
       )}
 
-      <section className="card" aria-labelledby="hazards-heading">
-        <h2 id="hazards-heading">
-          Hazards ({page.review.hazards.length + skuReview.labIssues.length})
-        </h2>
-        <div className="overflow-x-auto min-w-0">
-          <table>
-            <thead>
-              <tr>
-                <th>Severity</th>
-                <th>Finding</th>
-                <th>Source</th>
-              </tr>
-            </thead>
-            <tbody>
-              {page.review.hazards.map((h) => (
-                <tr key={`${h.code}:${h.page}:${h.message}`}>
-                  <td>
-                    <span className={SEVERITY_CLASS[h.severity]}>{h.severity}</span>
-                    <div className="muted mono">{h.code}</div>
-                  </td>
-                  <td>{h.message}</td>
-                  <td className="break-words">
-                    {h.page !== null && <span className="status status-info">Page {h.page}</span>}{" "}
-                    {h.quote && <span className="quote">“{h.quote}”</span>}
-                  </td>
-                </tr>
-              ))}
-              {skuReview.labIssues.map((issue) => (
-                <tr key={`lab:${issue.code}:${issue.message}`}>
-                  <td>
-                    <span className={SEVERITY_CLASS[issue.severity]}>{issue.severity}</span>
-                    <div className="muted mono">{issue.code}</div>
-                  </td>
-                  <td>{issue.message}</td>
-                  <td className="muted">Lab Search snapshot</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </section>
+      <HazardsTable hazards={page.review.hazards} labIssues={skuReview.labIssues} />
 
       <section className="card" aria-labelledby="citations-heading">
         <h2 id="citations-heading">Citation candidates</h2>
@@ -145,10 +101,10 @@ export default async function ReviewPage({ params, searchParams }: Props) {
 
       <ApprovalPanel
         key={draft.draftId}
-        fixtureId={page.fixtureId}
-        skuIndex={skuIndex}
         sku={draft.sku}
         fields={draft.fields}
+        importerEditable={false}
+        onExport={exportCsvAction.bind(null, { fixtureId: page.fixtureId, skuIndex })}
       />
     </main>
   );

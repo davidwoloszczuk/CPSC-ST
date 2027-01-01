@@ -105,11 +105,74 @@ describe("boundary scanner self-test", () => {
     ["EXTRACTION-NO-NETWORK", { "src/extraction/a.ts": "fetch('x');" }],
     ["CPSC-HOST-ONLY", { "src/integrations/cpsc/a.ts": "const u = 'https://example.com/api';" }],
     ["NO-USEEFFECT", { "src/app/a.tsx": "useEffect(() => {});" }],
+    [
+      "BOUNDARY",
+      {
+        "src/app/a.ts": "import { x } from '@/integrations/supabase';",
+        "src/integrations/supabase/index.ts": "",
+      },
+    ],
+    [
+      "BOUNDARY",
+      {
+        "src/integrations/anthropic/a.ts": "import { x } from '@/extraction';",
+        "src/extraction/index.ts": "",
+      },
+    ],
+    [
+      "BOUNDARY",
+      {
+        "src/integrations/supabase/a.ts": "import { x } from '@/composition';",
+        "src/composition/index.ts": "",
+      },
+    ],
+    [
+      "VENDOR-SDK-ISOLATION",
+      { "src/composition/a.ts": "import { createClient } from '@supabase/supabase-js';" },
+    ],
+    [
+      "VENDOR-SDK-ISOLATION",
+      { "src/app/a.ts": "import { createServerClient } from '@supabase/ssr';" },
+    ],
+    [
+      "VENDOR-SDK-ISOLATION",
+      { "src/extraction/a.ts": "import Anthropic from '@anthropic-ai/sdk';" },
+    ],
+    [
+      "VENDOR-SDK-ISOLATION",
+      { "src/integrations/supabase/a.ts": "import Anthropic from '@anthropic-ai/sdk';" },
+    ],
+    ["EDGE-MIDDLEWARE", { "src/middleware.ts": "import { x } from '@/composition';" }],
+    [
+      "ANTHROPIC-HOST-ONLY",
+      { "src/integrations/anthropic/a.ts": "const u = 'https://evil.example/v1';" },
+    ],
+    [
+      "INTEGRATION-NO-ENV",
+      { "src/integrations/supabase/a.ts": "export const k = process.env.KEY;" },
+    ],
+    [
+      "INTEGRATION-NO-ENV",
+      { "src/integrations/anthropic/a.ts": "export const k = process.env.KEY;" },
+    ],
     ["NO-FOCUSED-TEST", { "src/domain/a.test.ts": "it.only('x', () => {});" }],
     ["NO-EXCUSE-COMMENT", { "src/domain/a.ts": "// TO" + "DO fix later per CPSC" }],
     ["COMMENT-AUTHORITY", { "src/domain/a.ts": "// loops over items" }],
   ])("flags %s", (id, files) => {
     expect(runBoundaryChecks(project(files)).violations.join("\n")).toContain(`[${id}]`);
+  });
+
+  it("allows the SDKs inside their own layer and an edge-safe middleware", () => {
+    const files = {
+      "src/integrations/supabase/a.ts": "import { createServerClient } from '@supabase/ssr';",
+      "src/integrations/anthropic/a.ts":
+        "import Anthropic from '@anthropic-ai/sdk';\nexport const u = 'https://api.anthropic.com/v1';",
+      "src/middleware.ts":
+        "import { NextResponse } from 'next/server';\nimport { x } from '@/integrations/supabase';",
+      "src/integrations/supabase/index.ts": "",
+      "src/composition/a.ts": "import { x } from '@/integrations/supabase';",
+    };
+    expect(runBoundaryChecks(project(files)).violations).toEqual([]);
   });
 
   it("allows comments that cite CFR or CPSC and URLs inside strings", () => {

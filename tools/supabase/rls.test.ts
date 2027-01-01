@@ -110,6 +110,33 @@ describe("Supabase vault — schema mirrors the domain", () => {
     );
     expect(banned).toEqual([]);
   });
+
+  it("never uses the vault schema that hosted Supabase reserves", () => {
+    const dir = path.join(process.cwd(), "supabase", "migrations");
+    const files = fs.readdirSync(dir).filter((f) => f.endsWith(".sql"));
+    expect(files.length).toBeGreaterThanOrEqual(2);
+    for (const file of files) {
+      const sql = fs
+        .readFileSync(path.join(dir, file), "utf8")
+        .split("\n")
+        .filter((line) => !line.trimStart().startsWith("--"))
+        .join("\n");
+      expect(sql, file).not.toMatch(/(?<![\w"])vault\s*\./i);
+      expect(sql, file).not.toMatch(/\bschema\s+(if\s+not\s+exists\s+)?"?vault\b/i);
+    }
+  });
+
+  it("keeps the RLS helper functions in the cpsc_vault schema", async () => {
+    const { rows } = await db.query<{ proname: string }>(
+      "select proname from pg_proc where pronamespace = 'cpsc_vault'::regnamespace order by proname",
+    );
+    expect(rows.map((r) => r.proname)).toEqual([
+      "can_edit_tenant",
+      "forbid_mutation",
+      "is_tenant_member",
+      "stamp_retention",
+    ]);
+  });
 });
 
 describe("Supabase vault — tenant isolation (row-level security)", () => {

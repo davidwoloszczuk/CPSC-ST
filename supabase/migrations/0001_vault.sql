@@ -1,7 +1,8 @@
 -- Importer workspace and 5-year certificate vault (16 CFR 1110.17).
 -- Requires the Supabase-provided auth schema (auth.uid()) and the anon/authenticated roles.
 
-create schema if not exists vault;
+-- Schema is cpsc_vault, not vault: Supabase reserves vault for its supabase_vault extension (owned by supabase_admin).
+create schema if not exists cpsc_vault;
 
 create table public.tenants (
   id uuid primary key default gen_random_uuid(),
@@ -17,7 +18,7 @@ create table public.tenant_members (
   primary key (tenant_id, user_id)
 );
 
-create function vault.is_tenant_member(target_tenant uuid)
+create function cpsc_vault.is_tenant_member(target_tenant uuid)
 returns boolean
 language sql
 stable
@@ -30,7 +31,7 @@ as $$
   );
 $$;
 
-create function vault.can_edit_tenant(target_tenant uuid)
+create function cpsc_vault.can_edit_tenant(target_tenant uuid)
 returns boolean
 language sql
 stable
@@ -75,7 +76,7 @@ create table public.certificates (
   foreign key (tenant_id, sku_id) references public.skus (tenant_id, id) on delete restrict
 );
 
-create function vault.stamp_retention()
+create function cpsc_vault.stamp_retention()
 returns trigger
 language plpgsql
 as $$
@@ -86,7 +87,7 @@ begin
 end;
 $$;
 
-create function vault.forbid_mutation()
+create function cpsc_vault.forbid_mutation()
 returns trigger
 language plpgsql
 as $$
@@ -190,9 +191,9 @@ declare
   t text;
 begin
   foreach t in array array['certificate_versions', 'field_approvals', 'sign_offs', 'exports', 'audit_log'] loop
-    execute format('create trigger stamp_retention before insert on public.%I for each row execute function vault.stamp_retention()', t);
-    execute format('create trigger forbid_mutation before update or delete on public.%I for each row execute function vault.forbid_mutation()', t);
-    execute format('create trigger forbid_truncate before truncate on public.%I for each statement execute function vault.forbid_mutation()', t);
+    execute format('create trigger stamp_retention before insert on public.%I for each row execute function cpsc_vault.stamp_retention()', t);
+    execute format('create trigger forbid_mutation before update or delete on public.%I for each row execute function cpsc_vault.forbid_mutation()', t);
+    execute format('create trigger forbid_truncate before truncate on public.%I for each statement execute function cpsc_vault.forbid_mutation()', t);
   end loop;
 end;
 $$;
@@ -212,15 +213,15 @@ begin
 end;
 $$;
 
-grant usage on schema vault to authenticated;
-grant execute on function vault.is_tenant_member(uuid) to authenticated;
-grant execute on function vault.can_edit_tenant(uuid) to authenticated;
+grant usage on schema cpsc_vault to authenticated;
+grant execute on function cpsc_vault.is_tenant_member(uuid) to authenticated;
+grant execute on function cpsc_vault.can_edit_tenant(uuid) to authenticated;
 
 grant select on public.tenants, public.tenant_members to authenticated;
 create policy tenants_member_read on public.tenants for select to authenticated
-  using (vault.is_tenant_member(id));
+  using (cpsc_vault.is_tenant_member(id));
 create policy tenant_members_member_read on public.tenant_members for select to authenticated
-  using (vault.is_tenant_member(tenant_id));
+  using (cpsc_vault.is_tenant_member(tenant_id));
 
 do $$
 declare
@@ -228,15 +229,15 @@ declare
 begin
   foreach t in array array['product_families', 'skus', 'certificates'] loop
     execute format('grant select, insert, update, delete on public.%I to authenticated', t);
-    execute format('create policy %I on public.%I for select to authenticated using (vault.is_tenant_member(tenant_id))', t || '_read', t);
-    execute format('create policy %I on public.%I for insert to authenticated with check (vault.can_edit_tenant(tenant_id))', t || '_insert', t);
-    execute format('create policy %I on public.%I for update to authenticated using (vault.can_edit_tenant(tenant_id)) with check (vault.can_edit_tenant(tenant_id))', t || '_update', t);
-    execute format('create policy %I on public.%I for delete to authenticated using (vault.can_edit_tenant(tenant_id))', t || '_delete', t);
+    execute format('create policy %I on public.%I for select to authenticated using (cpsc_vault.is_tenant_member(tenant_id))', t || '_read', t);
+    execute format('create policy %I on public.%I for insert to authenticated with check (cpsc_vault.can_edit_tenant(tenant_id))', t || '_insert', t);
+    execute format('create policy %I on public.%I for update to authenticated using (cpsc_vault.can_edit_tenant(tenant_id)) with check (cpsc_vault.can_edit_tenant(tenant_id))', t || '_update', t);
+    execute format('create policy %I on public.%I for delete to authenticated using (cpsc_vault.can_edit_tenant(tenant_id))', t || '_delete', t);
   end loop;
   foreach t in array array['certificate_versions', 'field_approvals', 'sign_offs', 'exports', 'audit_log'] loop
     execute format('grant select, insert on public.%I to authenticated', t);
-    execute format('create policy %I on public.%I for select to authenticated using (vault.is_tenant_member(tenant_id))', t || '_read', t);
-    execute format('create policy %I on public.%I for insert to authenticated with check (vault.can_edit_tenant(tenant_id))', t || '_insert', t);
+    execute format('create policy %I on public.%I for select to authenticated using (cpsc_vault.is_tenant_member(tenant_id))', t || '_read', t);
+    execute format('create policy %I on public.%I for insert to authenticated with check (cpsc_vault.can_edit_tenant(tenant_id))', t || '_insert', t);
   end loop;
 end;
 $$;

@@ -20,3 +20,4 @@ export {
   type TestingExclusionEntry,
 } from "./ground-truth";
 export * from "./lab-accreditation";
+export * from "./pdf-upload";

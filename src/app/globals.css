@@ -22,6 +22,7 @@ h1 {
 
 .topbar {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
   gap: 16px;
@@ -31,7 +32,56 @@ h1 {
 
 .topbar nav {
   display: flex;
+  flex-wrap: wrap;
   gap: 20px;
+}
+
+.topbar-side {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.badge-live {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.link-button {
+  background: transparent;
+  border: 1px solid #475569;
+  color: #e2e8f0;
+  padding: 4px 10px;
+  font-size: 13px;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 560px;
+}
+
+.stack input[type="email"],
+.stack input[type="text"],
+.stack input:not([type]),
+.field-input {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 6px 8px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font: inherit;
+}
+
+fieldset {
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
 }
 
 .topbar a {
