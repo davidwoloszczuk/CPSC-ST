@@ -22,13 +22,13 @@ revoke all on public.drafts from anon;
 revoke all on public.drafts from authenticated;
 grant select, insert, update, delete on public.drafts to authenticated;
 create policy drafts_read on public.drafts for select to authenticated
-  using (vault.is_tenant_member(tenant_id));
+  using (cpsc_vault.is_tenant_member(tenant_id));
 create policy drafts_insert on public.drafts for insert to authenticated
-  with check (vault.can_edit_tenant(tenant_id) and created_by = auth.uid());
+  with check (cpsc_vault.can_edit_tenant(tenant_id) and created_by = auth.uid());
 create policy drafts_update on public.drafts for update to authenticated
-  using (vault.can_edit_tenant(tenant_id)) with check (vault.can_edit_tenant(tenant_id));
+  using (cpsc_vault.can_edit_tenant(tenant_id)) with check (cpsc_vault.can_edit_tenant(tenant_id));
 create policy drafts_delete on public.drafts for delete to authenticated
-  using (vault.can_edit_tenant(tenant_id));
+  using (cpsc_vault.can_edit_tenant(tenant_id));
 
 alter table public.certificate_versions add column draft_id uuid;
 alter table public.certificate_versions
